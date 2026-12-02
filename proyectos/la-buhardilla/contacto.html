@@ -1,0 +1,121 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <!-- Aquí defino la codificación para tildes y ñ, la adaptación al ancho de pantalla y la descripción de la página. -->
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Contacta con La Buhardilla Mobiliario y cuéntanos tu idea para el hogar.">
+  <title>Contacto | La Buhardilla Mobiliario</title>
+
+  <link rel="icon" href="img/logolabuhardillasuperior2.png" sizes="any">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Este enlace apunta al id contenido de main. El CSS lo muestra al recibir el foco para saltar el menú con el teclado. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-region="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+
+        <span class="brand-mark">B</span>
+        <span class="brand-copy"><span class="brand-name">La Buhardilla</span><span class="brand-subtitle">Mobiliario · restauración · diseño</span></span>
+      </a>
+
+      <nav class="main-nav">
+
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="armarios.html">Armarios a medida</a></li>
+          <li><a href="decoracion.html">Decoración</a></li>
+          <li><a href="historia.html">Historia</a></li>
+          <li><!-- La clase pagina-actual permite resaltar el enlace de la página abierta. --><a href="contacto.html" class="pagina-actual">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-page" id="contenido">
+
+    <section class="contact-intro">
+      <p class="eyebrow">Hablemos de tu espacio</p>
+
+      <h1 id="contact-title">Contacto</h1>
+      <p>Cuéntanos qué tienes en mente y qué necesitas para tu espacio.</p>
+    </section>
+
+    <section class="contact-layout" data-region="contact-form">
+      <div class="contact-form-heading">
+        <p class="eyebrow">Un primer paso</p>
+
+        <h2 id="contact-form-title">Cuéntanos tu idea</h2>
+        <p>Comparte algunos detalles del proyecto para que podamos conocer mejor lo que buscas.</p>
+      </div>
+
+      <!-- Los formularios solo tienen la parte HTML, sin un servicio de envío conectado. El navegador comprueba los campos required y el formato de los campos email antes de intentar enviarlos. -->
+      <form id="contacto" class="contact-form">
+        <p class="contact-required-note">Los campos con * son obligatorios.</p>
+        <div class="contact-fields">
+          <div class="contact-field">
+
+            <!-- Relaciono cada label con su campo haciendo coincidir for e id. Pulsar la etiqueta también selecciona el campo. -->
+            <label for="nombre">Nombre *</label>
+
+            <input id="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="contact-field">
+
+            <label for="correo">Correo electrónico *</label>
+
+            <input id="correo" type="email" autocomplete="email" required>
+          </div>
+          <div class="contact-field contact-field--wide">
+
+            <label for="asunto">¿Qué necesitas?</label>
+
+            <input id="asunto" type="text">
+          </div>
+          <div class="contact-field contact-field--wide">
+
+            <label for="mensaje">Mensaje *</label>
+
+            <textarea id="mensaje" rows="5" required></textarea>
+          </div>
+        </div>
+
+        <button class="button-link contact-submit" type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div class="newsletter-copy"><p class="eyebrow">Novedades del taller</p><h2 id="newsletter-title">Recibe noticias y promociones</h2><p>Novedades y promociones de La Buhardilla, directamente en tu correo.</p></div>
+
+      <form class="newsletter-form">
+
+        <label for="newsletter-email">Correo electrónico</label>
+        <div class="form-row"><input id="newsletter-email" type="email" placeholder="tu@email.com" required><button class="button-link" type="submit">Suscribirme</button></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" data-region="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="footer-name" href="index.html">La Buhardilla Mobiliario</a><p>Mobiliario a medida, decoración y piezas con historia.</p></div>
+
+      <nav><h2>Explora</h2><ul class="footer-list"><li><a href="index.html">Inicio</a></li><li><a href="armarios.html">Armarios</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+
+      <nav><h2>Lo que hacemos</h2><ul class="footer-list"><li><a href="armarios.html">Armarios a medida</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia del negocio</a></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© La Buhardilla Mobiliario</p><p>Mobiliario, decoración y oficio desde 1996.</p></div>
+  </footer>
+</body>
+</html>

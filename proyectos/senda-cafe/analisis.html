@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Análisis del rediseño responsive de Senda Café.">
+  <title>Análisis responsive | Senda Café</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html"><span class="marca-icono">S</span><span><strong>Senda Café</strong><small>Café · cocina · buen momento</small></span></a>
+      <nav class="navegacion">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Nuestra carta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor analisis">
+    <header class="encabezado-pagina">
+      <h1>Análisis del rediseño responsive</h1>
+      <p>Cómo adapté la portada y la carta de Senda Café para que se puedan leer y usar desde el móvil hasta el ordenador.</p>
+    </header>
+
+    <section>
+      <h2>Interfaz de partida</h2>
+      <p>Pedí a una IA dos páginas estáticas para detectar qué fallaba al estrechar la ventana. Este fue el prompt.</p>
+      <blockquote><p>Vamos a trabajar dentro de la carpeta con el número 7, para el rediseño responsive, me piden que utilice IA para generar 2 páginas html, index.html y servicios.html, la idea es que hagas algo que sea sencillo, pero que NO sea responsive todavía, esa es mi tarea, hacer toda esa parte del CSS, me piden que después documente al menos 5 problemas responsive que había al principio.</p></blockquote>
+    </section>
+
+    <section>
+      <h2>Qué cambia en cada pantalla</h2>
+      <p>Parto de una columna. Las reglas de tableta entran a <code>37.5em</code> y las de escritorio a <code>64em</code>. Con letra inicial de 16 px corresponden a 600 y 1024 px.</p>
+      <table>
+        <caption>Ejemplos con letra inicial de 16 px</caption>
+        <thead>
+          <tr><th scope="col">Bloque</th><th scope="col">Móvil<br>360 px</th><th scope="col">Tableta<br>768 px</th><th scope="col">Ordenador<br>1280 px</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Cabecera y menú</th><td>Marca y enlaces apilados.</td><td>Marca arriba y enlaces en fila.</td><td>Marca y menú lado a lado.</td></tr>
+          <tr><th scope="row">Hero de inicio</th><td>Texto encima de la foto.</td><td>Una columna más ancha.</td><td>Texto y foto lado a lado.</td></tr>
+          <tr><th scope="row">Tarjetas</th><td>Una por fila.</td><td>Dos columnas iguales.</td><td>Dos columnas con más separación.</td></tr>
+          <tr><th scope="row">Encabezado de la carta</th><td>Título y entradilla apilados.</td><td>Más espacio para las líneas.</td><td>Longitud de lectura limitada.</td></tr>
+          <tr><th scope="row">Servicios</th><td>Foto encima del texto.</td><td>Foto y texto apilados.</td><td>Dos columnas. La segunda foto va a la derecha.</td></tr>
+          <tr><th scope="row">Llamada a la acción</th><td>Botón debajo del título.</td><td>Fila si hay sitio.</td><td>Título y botón en fila.</td></tr>
+          <tr><th scope="row">Pie</th><td>Textos y enlaces apilados.</td><td>Se reparten en fila si caben.</td><td>Se reparten a lo ancho.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Problemas y soluciones</h2>
+      <ul class="decisiones">
+        <li><h3>Contenedor</h3><p>Los 1100 px fijos provocaban scroll lateral. Ahora uso <code>width: 100%</code>, <code>max-width: 72rem</code> y <code>padding-inline</code> para dar aire a los lados.</p></li>
+        <li><h3>Cabecera</h3><p>La marca y el menú quedaban apretados. Con Flexbox los apilo en móvil y los pongo en fila cuando caben. Los enlaces del menú tienen un mínimo de <code>2.75rem</code> por lado.</p></li>
+        <li><h3>Hero y servicios</h3><p>La foto y el texto competían por el ancho. Uso Grid de una columna en móvil y de dos en escritorio. <code>grid-area</code> coloca la segunda foto de la carta a la derecha.</p></li>
+        <li><h3>Tarjetas</h3><p>Cada una pedía 535 px. Al usar Grid, cada tarjeta ocupa su celda. En tableta, dos columnas de <code>1fr</code> se reparten el espacio.</p></li>
+        <li><h3>Fotos</h3><p>Las medidas fijas podían sacarlas de su caja. Con <code>max-width: 100%</code> se ajustan y <code>object-fit: cover</code> permite recortarlas sin estirarlas. <code>srcset</code> da dos tamaños de archivo para la foto principal.</p></li>
+        <li><h3>Títulos</h3><p>Un título de 48 px ocupaba muchas líneas en móvil. Uso <code>clamp()</code> para que crezca con la ventana. En la carta, <code>ch</code> limita la longitud de la línea.</p></li>
+        <li><h3>Llamada y pie</h3><p>El botón y los textos quedaban muy juntos. En móvil van en columna. Desde tableta, <code>flex-wrap</code> deja que salten de línea si les falta sitio.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Espaciado en pasos de 4</h2>
+      <p>En <code>:root</code> guardo los pasos que comparten las tres páginas. <code>:root</code> selecciona <code>&lt;html&gt;</code> y sus variables se heredan. Por ejemplo, <code>gap: var(--espacio-4)</code> deja <code>1rem</code> entre los elementos de una fila o una cuadrícula.</p>
+      <table>
+        <caption>Ejemplos de la escala con letra raíz de 16 px</caption>
+        <thead><tr><th scope="col">Paso</th><th scope="col">Medida</th><th scope="col">Dónde lo uso</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--espacio-1</code></th><td>0.25rem · 4 px</td><td>Entre la marca y su subtítulo.</td></tr>
+          <tr><th scope="row"><code>--espacio-3</code></th><td>0.75rem · 12 px</td><td>Relleno vertical de la cabecera.</td></tr>
+          <tr><th scope="row"><code>--espacio-4</code></th><td>1rem · 16 px</td><td>Hueco entre tarjetas en móvil.</td></tr>
+          <tr><th scope="row"><code>--espacio-8</code></th><td>2rem · 32 px</td><td>Hueco entre tarjetas en escritorio.</td></tr>
+        </tbody>
+      </table>
+      <p>Un <code>rem</code> equivale al tamaño de letra de <code>&lt;html&gt;</code>. Si la raíz sube a 20 px, cada paso de <code>0.25rem</code> pasa a 5 px. Así crecen juntos el texto y los espacios.</p>
+      <p>Uso <code>margin</code> para separar por fuera, <code>padding</code> para dar aire por dentro y <code>gap</code> para separar los hijos de Grid o Flexbox. Repetir pasos ayuda a que los bloques relacionados se vean igual de cerca.</p>
+    </section>
+
+    <section>
+      <h2>Los tres valores de clamp</h2>
+      <p class="ejemplo-css"><code>clamp(2rem, 1.5rem + 2vw, 3rem)</code></p>
+      <p>El navegador calcula el valor central y lo mantiene entre el mínimo y el máximo. Los ejemplos usan una letra raíz de 16 px.</p>
+      <ul class="decisiones">
+        <li><h3>Mínimo · 2rem</h3><p>Deja el título en 32 px. Sigue destacando y conserva espacio para el texto y el botón.</p></li>
+        <li><h3>Valor preferido · 1.5rem + 2vw</h3><p>Combina una base de 24 px con el 2 % del ancho de la ventana. A 768 px son 24 + 15,36 = 39,36 px.</p></li>
+        <li><h3>Máximo · 3rem</h3><p>Al llegar a 48 px deja de crecer. Es el tamaño que tenía el título original en escritorio.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Colores y modo oscuro</h2>
+      <ul class="muestras-color">
+        <li class="muestra-fondo">Fondo</li>
+        <li class="muestra-superficie">Superficie</li>
+        <li class="muestra-acento">Acento</li>
+        <li class="muestra-pie">Pie</li>
+      </ul>
+      <p>En claro, el crema recuerda al papel y el terracota destaca los botones. En oscuro, uso marrones para conservar el tono cálido y un coral claro para que los enlaces se distingan. El texto de los botones pasa de blanco a marrón oscuro para que se lea encima del coral.</p>
+      <ol>
+        <li>El primer <code>:root</code> define los colores de partida.</li>
+        <li><code>@media (prefers-color-scheme: dark)</code> entra si el navegador recibe la preferencia de tema oscuro.</li>
+        <li>Dentro hay otro <code>:root</code>. Selecciona el mismo elemento y, como viene después, sustituye los colores que vuelve a declarar. Los botones siguen usando <code>var(--acento)</code> y reciben el nuevo color.</li>
+        <li><code>color-scheme: dark</code> permite al navegador adaptar sus propios controles. Los colores de la página salen de las variables del CSS.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Comprobaciones</h2>
+      <p>Probé la portada, la carta y el análisis a 360, 768 y 1280 px en claro y oscuro. No apareció scroll horizontal. También comprobé la navegación con Tab y repetí las pruebas con la letra inicial a 20 px.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p><strong>Senda Café</strong><br>Café de origen y cocina de temporada.</p>
+      <nav class="pie-enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Nuestra carta</a>
+        <a href="analisis.html" class="pagina-actual">Análisis responsive</a>
+      </nav>
+      <p>© 2026 Senda Café</p>
+    </div>
+    <p class="nota-ia">El análisis se ha maquetado con IA.</p>
+  </footer>
+</body>
+</html>

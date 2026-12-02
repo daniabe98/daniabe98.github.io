@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Uso el mismo viewport que en la portada para que los puntos de corte de
+       Bootstrap respondan al ancho real también al leer el documento. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diseño del portfolio · Daniel Abellán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..500&amp;family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@600..700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous">
+  <!-- Cargo la misma hoja después de Bootstrap. La clase documento de body
+       permite aplicar reglas para los bocetos y las tablas desde la hoja común. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="documento">
+  <a class="visually-hidden-focusable salto" href="#contenido">Saltar al contenido</a>
+  <header class="container">
+    <nav class="cabecera d-flex align-items-center" aria-label="Principal">
+      <a href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al portfolio</a>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div class="container portada">
+      <p class="etiqueta portada-etiqueta mb-3">Portfolio de Daniel Abellán</p>
+      <h1>Documento<br>de diseño.</h1>
+      <p class="entradilla mt-3 mb-0">Identidad visual, jerarquía y decisiones de interfaz.</p>
+    </div>
+
+    <!-- Para presentar el objetivo, dejo el título sobre el texto en móvil y
+         tableta. Con col-lg-5 y col-lg-7 se colocan al lado desde 992 px. -->
+    <section class="container bloque">
+      <div class="row gy-2">
+        <div class="col-lg-5"><h2>Público y objetivo.</h2></div>
+        <div class="col-lg-7">
+          <p>El portfolio va dirigido a personas de selección, responsables técnicos y docentes. La primera pantalla ayuda a identificar mi perfil de backend, mi trabajo en identidad digital y mi formación en DAM. El botón principal lleva a los trabajos con una sola acción.</p>
+          <p class="mb-0">La composición toma como referencia un estudio de ingeniería de software. El titular domina la portada, el retrato sitúa a la persona detrás del trabajo y las separaciones finas convierten los proyectos en un índice fácil de recorrer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cada figure agrupa una miniatura y una lista que explica la composición.
+         Las figuras se apilan por defecto. row-cols-lg-3 las coloca en paralelo
+         desde 992 px para comparar los tres anchos. Los rectángulos llevan
+         aria-hidden porque la lista ya explica lo que representan. -->
+    <section class="container">
+      <div class="superficie-crema interior">
+        <h2>Estructura y bocetos.</h2>
+        <p>La portada orienta al visitante y los proyectos aparecen a continuación para que se puedan explorar pronto. Sobre mí aporta contexto, Habilidades agrupa la experiencia por área y Contacto ofrece un enlace directo de correo y un acceso al perfil profesional.</p>
+        <div class="row row-cols-1 row-cols-lg-3 g-3">
+          <div class="col">
+            <figure class="boceto mb-0">
+              <figcaption class="etiqueta mb-3">Móvil / 360 px</figcaption>
+              <div class="boceto-mapa mb-3" aria-hidden="true">
+                <span></span><span class="boceto-portada"></span><span class="boceto-retrato"></span>
+                <span class="boceto-proyectos"><i></i><i></i><i></i></span>
+                <span></span><span></span><span></span>
+              </div>
+              <ol class="list-unstyled mb-0">
+                <li>Nombre y navegación en dos filas</li>
+                <li>Titular, botones y retrato apilados</li>
+                <li>Proyectos en filas pulsables</li>
+                <li>Sobre mí en una columna</li>
+                <li>Habilidades apiladas</li>
+                <li>Contacto en una columna</li>
+              </ol>
+            </figure>
+          </div>
+          <div class="col">
+            <figure class="boceto mb-0">
+              <figcaption class="etiqueta mb-3">Tableta / 768 px</figcaption>
+              <div class="boceto-mapa boceto-mapa-ancho mb-3" aria-hidden="true">
+                <span></span><span class="boceto-portada"></span><span class="boceto-retrato"></span>
+                <span class="boceto-proyectos"><i></i><i></i><i></i></span>
+                <span></span><span></span><span></span>
+              </div>
+              <ol class="list-unstyled mb-0">
+                <li>Nombre y navegación en línea</li>
+                <li>Texto y retrato en columnas 7/5</li>
+                <li>Proyectos en filas con flecha lateral</li>
+                <li>Título y texto de Sobre mí en paralelo</li>
+                <li>Área y tecnologías en paralelo</li>
+                <li>Contacto en dos columnas</li>
+              </ol>
+            </figure>
+          </div>
+          <div class="col">
+            <figure class="boceto mb-0">
+              <figcaption class="etiqueta mb-3">Escritorio / 1280 px</figcaption>
+              <div class="boceto-mapa boceto-mapa-ancho mb-3" aria-hidden="true">
+                <span></span><span class="boceto-portada"></span><span class="boceto-retrato"></span>
+                <span class="boceto-proyectos"><i></i><i></i><i></i></span>
+                <span></span><span></span><span></span>
+              </div>
+              <ol class="list-unstyled mb-0">
+                <li>Cabecera alineada con la cuadrícula</li>
+                <li>Titular de 96 px y retrato a la derecha</li>
+                <li>Índice crema con separadores finos</li>
+                <li>Sobre mí en dos columnas</li>
+                <li>Bloque crema de habilidades</li>
+                <li>Contacto sobre fondo negro</li>
+              </ol>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container bloque">
+      <!-- Las muestras dejan ver el color junto a su nombre y código. Los spans
+           decorativos quedan fuera del lector de pantalla y el código sigue legible. -->
+      <h2>Paleta y contraste.</h2>
+      <p>Carbon Black y Cream ocupan la gran mayoría de la interfaz, con un objetivo visual cercano al 90 %. El negro enmarca la portada, la biografía y el contacto. El crema concentra las secciones que se consultan como un índice. Las líneas derivan de ambos colores y bastan para dar estructura, con esquinas discretas y superficies planas.</p>
+      <ul class="list-unstyled mb-3">
+        <li><span class="muestra muestra-carbon" aria-hidden="true"></span> Carbon Black <code>#101010</code></li>
+        <li><span class="muestra muestra-cream" aria-hidden="true"></span> Cream <code>#F4F1E8</code></li>
+        <li><span class="muestra muestra-signal" aria-hidden="true"></span> Signal Blue <code>#0047FF</code></li>
+      </ul>
+      <p class="mb-0">El azul señala acciones, flechas y palabras clave. Su contraste con el crema es de 5,56:1, adecuado para el texto de los botones y las etiquetas azules sobre crema. Sobre negro el contraste es de 3,03:1, por lo que su uso textual se reserva al titular grande. Los enlaces pequeños sobre negro conservan texto crema.</p>
+    </section>
+
+    <section class="container">
+      <div class="superficie-crema interior">
+        <h2>Tipografía.</h2>
+        <p>Space Grotesk da peso al nombre y a los titulares. Geist mantiene legibles los párrafos y la navegación. IBM Plex Mono facilita el escaneo de tecnologías, etiquetas, código y fechas cuando aparezcan.</p>
+        <!-- table-responsive deja que la tabla se desplace por separado en móvil.
+             tabindex="0" permite llegar a ese contenedor con Tab y aria-label pone
+             nombre a la región. En la tabla, scope relaciona cada encabezado con
+             las celdas de su fila o columna. -->
+        <div class="table-responsive" role="region" aria-label="Escala tipográfica" tabindex="0">
+          <table class="table align-middle mb-0">
+            <thead><tr><th scope="col">Elemento</th><th scope="col">Fuente</th><th scope="col">Tamaño escritorio</th><th scope="col">Peso</th><th scope="col">Espaciado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nombre</th><td>Space Grotesk</td><td>20 px</td><td>700</td><td>−0,03 em</td></tr>
+              <tr><th scope="row">H1</th><td>Space Grotesk</td><td>96 px</td><td>600</td><td>−0,05 em</td></tr>
+              <tr><th scope="row">H2</th><td>Space Grotesk</td><td>56 px</td><td>600</td><td>−0,04 em</td></tr>
+              <tr><th scope="row">H3</th><td>Space Grotesk</td><td>28 px</td><td>600</td><td>−0,02 em</td></tr>
+              <tr><th scope="row">Párrafos</th><td>Geist</td><td>18 px</td><td>400</td><td>Normal</td></tr>
+              <tr><th scope="row">Navegación y CTA</th><td>Geist</td><td>15 px</td><td>500</td><td>Normal</td></tr>
+              <tr><th scope="row">Etiquetas</th><td>IBM Plex Mono</td><td>12 px</td><td>400</td><td>0,08 em</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 mb-0">Los titulares usan <code>clamp()</code> para reducir su tamaño en móvil y preservar la jerarquía. El H3 conserva el peso 600 del sistema de titulares indicado para esta versión.</p>
+      </div>
+    </section>
+
+    <!-- La lista de implementación identifica las versiones y explica qué parte
+         de la interfaz depende de cada biblioteca. -->
+    <section class="container bloque">
+      <h2>Implementación y movimiento.</h2>
+      <ul class="ps-4 mb-0">
+        <li class="mb-3"><strong>Bootstrap 5.3.9.</strong> Es el framework CSS de la página. <code>container</code> alinea las secciones, <code>row</code> y <code>col-md-*</code> colocan el texto y el retrato en paralelo en tableta, y <code>d-flex</code> permite que la navegación ajuste su altura en móvil. El tema se define con variables CSS y los estados de botón reutilizan las variables de Bootstrap. <a href="https://getbootstrap.com/docs/5.3/">Documentación de Bootstrap</a></li>
+        <li class="mb-3"><strong>Animate.css 4.1.1.</strong> La portada se monta en cuatro pasos. Entran el titular, el texto, los botones y el retrato con 220 ms entre cada inicio. Cada pieza combina un fundido y una subida corta de 1,1 segundos. El ritmo más pausado permite distinguir los cuatro pasos. La foto en blanco y negro reutiliza la de la tarjeta y sus dimensiones reservan espacio durante la carga. <a href="https://animate.style/">Documentación de Animate.css</a></li>
+        <li class="mb-3"><strong>AOS 2.3.4.</strong> Cada proyecto aparece una sola vez cuando el centro de su fila entra en pantalla. El efecto arranca con el primer desplazamiento o directamente si toda la página cabe en la ventana. Dura 600 ms y añade hasta 150 ms de separación entre filas que entren juntas. AOS se sirve desde la carpeta del portfolio para que la revelación funcione también al abrir el archivo local. La preferencia de movimiento reducido desactiva las animaciones y el contenido sigue visible si JavaScript no está disponible. <a href="https://github.com/michalsnik/aos/tree/v2.3.4">Documentación de AOS</a></li>
+        <li><strong>Bootstrap Icons 1.13.1.</strong> Las flechas muestran la dirección de cada acción y el icono de GitHub ayuda a reconocer el destino. Los iconos son decorativos y los nombres accesibles proceden del texto. <a href="https://icons.getbootstrap.com/">Catálogo de Bootstrap Icons</a></li>
+      </ul>
+    </section>
+
+    <section class="container">
+      <div class="superficie-crema interior">
+        <h2>Referencias de diseño.</h2>
+        <!-- Cada referencia es un artículo con su encabezado y su enlace. La
+             cuadrícula los presenta juntos en ordenador y en columna en móvil para
+             conservar un ancho de texto cómodo. -->
+        <div class="row row-cols-1 row-cols-lg-3 g-4">
+          <div class="col"><article class="referencia">
+            <h3>Brittany Chiang</h3>
+            <p>Me gusta que el cargo y el enfoque estén visibles desde el principio. En mi caso, una cronología extensa empujaría los ejercicios hacia abajo. Mantengo el contexto profesional breve y doy a los trabajos un acceso directo desde la portada.</p>
+            <p><a href="https://brittanychiang.com/">Portfolio de Brittany Chiang <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
+          </article></div>
+          <div class="col"><article class="referencia">
+            <h3>Hakim El Hattab</h3>
+            <p>Me gusta que cada ficha describa la finalidad del proyecto y dé acceso a la pieza. Su catálogo reúne productos, juegos y muchos experimentos. Para mi entrega prefiero cuatro ejemplos con objetivos claros para que se puedan recorrer en una primera visita.</p>
+            <p><a href="https://hakim.se/">Portfolio de Hakim El Hattab <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
+          </article></div>
+          <div class="col"><article class="referencia">
+            <h3>Jhey Tompkins</h3>
+            <p>Me gusta que sus prototipos se puedan explorar desde el índice. En varios títulos prima la curiosidad y cuesta anticipar qué hace cada experimento. Cada fila de mi portfolio incluye el objetivo, y JANUS Web ofrece una demo interactiva del flujo de preparación de equipos.</p>
+            <p><a href="https://www.jhey.dev/">Portfolio de Jhey Tompkins <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
+          </article></div>
+        </div>
+        <p class="mt-3 mb-0">Mi portfolio conecta decisiones de interfaz aprendidas en DAM con una automatización nacida en soporte. Las tres prácticas permiten ver cambios de contenido, navegación y composición. La demo de JANUS acerca al visitante a un flujo que normalmente se ejecuta en Windows.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container mt-5">
+    <div class="pie"><a href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al portfolio</a></div>
+  </footer>
+</body>
+</html>
+

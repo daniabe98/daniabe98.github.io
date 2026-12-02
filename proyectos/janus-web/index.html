@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- El viewport es el espacio donde el navegador distribuye la página.
+       width=device-width usa el ancho del dispositivo en píxeles CSS e
+       initial-scale=1 fija el zoom inicial. Así, en un móvil de 360 px CSS
+       se aplica desde el principio la versión con el menú plegable. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Demostración local e interactiva de JANUS para el portfolio.">
+  <title>JANUS Web · Asistente de preparación</title>
+  <!-- Las hojas de estilo se guardan junto a esta página. Las rutas relativas
+       permiten abrirla con doble clic sin depender de CDN ni de un servidor. -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/janus-mark.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/animate.css/animate.min.css">
+  <link rel="stylesheet" href="assets/css/janus.css">
+</head>
+<body>
+  <!-- Este enlace aparece al recibir el foco. Al pulsar Intro, lleva al
+       contenido principal y evita recorrer la cabecera y todo el menú. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- La cabecera presenta el producto y mantiene el tono azul marino de la
+       aplicación PowerShell. El SVG de marca es un recurso estático local. -->
+  <header class="app-header">
+    <!-- d-flex coloca logo, nombre y etiqueta en una fila. align-items-center
+         los alinea en vertical y ms-auto empuja la etiqueta al extremo.
+         d-none y d-sm-inline-flex ocultan esa etiqueta en el ancho más
+         estrecho, donde el aviso inferior sigue explicando la simulación.
+         El logo lleva alt vacío porque el nombre ya se lee al lado. -->
+    <div class="container app-header-inner d-flex align-items-center gap-3">
+      <img class="brand-mark" src="assets/img/janus-mark.svg" alt="" width="32" height="32">
+      <div>
+        <p class="brand-name mb-0">JANUS <span class="fw-normal">Web</span></p>
+      </div>
+      <span class="badge text-bg-light ms-auto d-none d-sm-inline-flex align-items-center gap-2 py-2 px-3">
+        <i class="bi bi-display" aria-hidden="true"></i> Modo demostración
+      </span>
+    </div>
+  </header>
+
+  <!-- Este aviso queda fuera del panel que cambia con cada operación.
+       Así se mantiene visible aunque se cierre el menú o cambie la etapa. -->
+  <aside class="alert simulation-notice" role="note">Simulación local con datos ficticios. No instala programas ni modifica el equipo.</aside>
+  <main id="contenido" class="app-main">
+    <!-- El mismo menú sirve para dos distribuciones. Desde 768 px CSS
+         lo coloca junto al asistente. Por debajo, el botón controla la
+         apertura del panel y el área de trabajo sigue a la vista. -->
+    <div id="app-shell" class="app-shell">
+      <nav class="operation-menu" aria-labelledby="operations-heading">
+        <!-- aria-controls señala el panel por su id. JavaScript actualiza
+             aria-expanded al abrirlo o cerrarlo para que las ayudas técnicas
+             puedan indicar el estado del botón. -->
+        <button id="open-operations" class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="operations-panel">Operaciones</button>
+        <div id="operations-panel" class="operations-panel">
+        <div class="d-flex justify-content-between align-items-center px-2 pb-2">
+          <h2 id="operations-heading" class="small text-secondary mb-0">Operaciones</h2>
+        </div>
+
+        <!-- Al ser botones nativos se pueden activar con Intro o Espacio.
+             data-operation contiene la clave con la que JavaScript busca
+             la configuración. Por ejemplo, usb abre Descargas a USB.
+             aria-pressed identifica la operación seleccionada; el icono
+             lleva aria-hidden porque su nombre ya aparece como texto. -->
+        <div class="d-grid gap-1" role="group" aria-label="Elegir operación JANUS">
+          <button class="operation-choice" type="button" data-operation="full" data-icon="bi-box-seam" aria-pressed="true">
+            <span class="operation-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+            <span class="operation-title">Instalación completa</span>
+          </button>
+          <button class="operation-choice" type="button" data-operation="online" data-icon="bi-cloud-arrow-down" aria-pressed="false">
+            <span class="operation-icon"><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i></span>
+            <span class="operation-title">Programas en línea</span>
+          </button>
+          <button class="operation-choice" type="button" data-operation="local" data-icon="bi-usb-drive" aria-pressed="false">
+            <span class="operation-icon"><i class="bi bi-usb-drive" aria-hidden="true"></i></span>
+            <span class="operation-title">Programas locales</span>
+          </button>
+          <button class="operation-choice" type="button" data-operation="usb" data-icon="bi-usb-drive-fill" aria-pressed="false">
+            <span class="operation-icon"><i class="bi bi-usb-drive-fill" aria-hidden="true"></i></span>
+            <span class="operation-title">Descargas a USB</span>
+          </button>
+          <button class="operation-choice" type="button" data-operation="update" data-icon="bi-arrow-repeat" aria-pressed="false">
+            <span class="operation-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+            <span class="operation-title">Actualización global</span>
+          </button>
+        </div>
+        </div>
+      </nav>
+
+      <!-- Solo hay un área de trabajo. JavaScript cambia su título y el
+           contenido de cada etapa. tabindex="-1" permite llevar el foco
+           al título al elegir una operación sin añadirlo al orden de Tab. -->
+      <section class="wizard-workspace animate__animated animate__fadeIn" aria-labelledby="selected-operation-title">
+        <div class="workspace-heading">
+          <div class="d-flex align-items-start gap-3">
+            <div class="min-w-0">
+              <h1 id="selected-operation-title" class="h4 mb-0" tabindex="-1">Instalación completa</h1>
+            </div>
+          </div>
+        </div>
+
+        <!-- Las tres etapas siempre se leen en orden. aria-current marca la
+             etapa actual, incluso mientras las siguientes son solo una guía. -->
+        <ol class="wizard-steps list-unstyled mb-0" aria-label="Etapas del asistente">
+          <li class="wizard-step is-current" data-step="configure" aria-current="step">01 Configurar</li>
+          <li class="wizard-step" data-step="run">02 Ejecutar</li>
+          <li class="wizard-step" data-step="result">03 Resultado</li>
+        </ol>
+
+        <div class="workspace-content">
+          <!-- El script inserta aquí el formulario, el progreso o el
+               resultado. aria-live="polite" solicita anunciar los cambios
+               cuando la ayuda técnica pueda hacerlo sin interrumpir. -->
+          <div id="operation-state" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+
+  </main>
+  <!-- Este archivo se genera a partir del catálogo, el simulador y la
+       interfaz. Se carga como script clásico para abrir el HTML con doble
+       clic. Al estar al final del body, los elementos que busca el script
+       ya existen cuando empieza a ejecutarse. -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

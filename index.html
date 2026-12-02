@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Con width=device-width uso el ancho real del dispositivo en píxeles CSS.
+       initial-scale=1 mantiene el zoom inicial. Así Bootstrap decide qué columnas
+       caben en móvil con el ancho de la pantalla en vez de con un ancho de escritorio. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Daniel Abellán, desarrollador backend y estudiante de DAM.">
+  <title>Daniel Abellán · Desarrollo backend</title>
+  <!-- Las fuentes se sirven desde Google Fonts. preconnect empieza a preparar las
+       conexiones y display=swap permite leer con las fuentes de respaldo mientras
+       llegan Geist, Space Grotesk e IBM Plex Mono. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..500&amp;family=IBM+Plex+Mono&amp;family=Space+Grotesk:wght@600..700&amp;display=swap">
+  <!-- Bootstrap aporta la cuadrícula, las utilidades y la base de los botones.
+       Bootstrap Icons dibuja los iconos y Animate.css aporta parte de la animación
+       inicial. integrity comprueba que las hojas del CDN coinciden con la versión
+       fijada. Cargo styles.css después para personalizar el tema desde mi archivo. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" integrity="sha384-Gu3KVV2H9d+yA4QDpVB7VcOyhJlAVrcXd0thEjr4KznfaFPLe0xQJyonVxONa4ZC" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/aos/aos.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Uso una copia local de AOS para que el efecto de scroll también funcione al
+       abrir index.html desde disco. defer permite analizar el HTML primero y
+       mantiene el orden de los scripts. motion.js puede encontrar las filas y usar
+       AOS cuando el navegador ya ha leído la página. -->
+  <script defer src="assets/aos/aos.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+  <!-- Este enlace es el primer destino de Tab. La clase de Bootstrap lo muestra
+       al recibir el foco y el enlace lleva a main. tabindex="-1" permite que main
+       reciba el foco al saltar, sin añadir otra parada al recorrer la página con Tab. -->
+  <a class="visually-hidden-focusable salto" href="#contenido">Saltar al contenido</a>
+  <!-- La cabecera tiene dos niveles de Flexbox. En nav, d-flex y
+       justify-content-between colocan la marca a un extremo y el menú al otro.
+       flex-wrap deja que el menú baje de fila si falta ancho. La lista también
+       puede partirse, y column-gap-sm-4 amplía la separación desde 576 px.
+       Los enlaces con # apuntan al id de cada sección de esta misma página. -->
+  <header class="container">
+    <nav class="cabecera d-flex justify-content-between align-items-center flex-wrap column-gap-4" aria-label="Principal">
+      <a class="marca" href="#inicio">Daniel Abellán<span aria-hidden="true">.</span></a>
+      <ul class="list-unstyled d-flex flex-wrap column-gap-2 column-gap-sm-4 mb-0">
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <!-- Inicio. container fija un ancho máximo distinto en cada punto de corte y
+         centra el conjunto. row reparte el espacio en doce columnas. Por debajo de
+         md, texto y retrato ocupan una fila cada uno. Desde 768 px, col-md-7 deja siete
+         columnas al texto y col-md-5 reserva cinco para la foto. gy-4 da separación
+         vertical cuando se apilan y gx-lg-5 amplía el hueco horizontal desde 992 px. -->
+    <section class="container portada" id="inicio">
+      <div class="row align-items-center gy-4 gx-lg-5">
+        <div class="col-md-7">
+          <p class="etiqueta portada-etiqueta mb-3">Identidad digital / DevOps</p>
+          <!-- El h1 presenta el perfil y d-block coloca «backend» en su propia línea sin
+               crear otro titular. Aplico la animación al h1, a la entradilla, al grupo de
+               botones y a la foto. Las clases del CSS retrasan cada grupo por separado.
+               Los iconos de los enlaces son decorativos y aria-hidden evita que se
+               anuncien junto al texto que ya explica la acción. -->
+          <h1 class="animate__animated portada-entrada">Desarrollo <span class="texto-signal d-block">backend.</span></h1>
+          <p class="entradilla mt-3 mt-lg-4 mb-4 animate__animated portada-entrada portada-texto">Trabajo en la Administración pública con PHP, autenticación e identidad digital. Estudio Desarrollo de Aplicaciones Multiplataforma.</p>
+          <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 animate__animated portada-entrada portada-acciones">
+            <a class="btn accion" href="#proyectos">Ver proyectos <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+            <a class="btn accion accion-secundaria" href="https://github.com/daniabe98"><i class="bi bi-github" aria-hidden="true"></i> GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <!-- Reutilizo la imagen de la tarjeta. width y height indican sus dimensiones
+               originales para que el navegador reserve la proporción antes de cargarla.
+               El CSS adapta el tamaño a la columna y la muestra en blanco y negro.
+               fetchpriority="high" da prioridad al retrato porque pertenece a la portada. -->
+          <img class="retrato animate__animated portada-entrada portada-retrato" src="proyectos/tarjeta/Foto_CV_II.png" width="1086" height="1448" alt="Retrato de Daniel Abellán" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos. Uso una lista porque cada fila es una entrada del mismo índice.
+         En las prácticas, un solo enlace cubre la fila y abre un archivo relativo
+         al portfolio. aria-labelledby toma el título como nombre del enlace y
+         aria-describedby asocia el resumen por su id. Así el lector de pantalla
+         distingue el nombre del texto que lo explica. -->
+    <section class="container" id="proyectos">
+      <div class="superficie-crema interior">
+        <p class="etiqueta texto-signal mb-2">Trabajo seleccionado</p>
+        <h2>Proyectos.</h2>
+        <!-- data-reveal marca los elementos que prepara motion.js. Cada li se activa
+             por separado al entrar en pantalla. data-aos-delay añade una espera a las
+             últimas filas para que se distingan si varias entran en la misma ventana. -->
+        <ul class="lista-proyectos list-unstyled mb-0">
+          <li data-reveal="proyecto">
+            <a class="fila-proyecto" href="proyectos/tarjeta/index.html" aria-labelledby="tarjeta-titulo" aria-describedby="tarjeta-resumen">
+              <div>
+                <h3 id="tarjeta-titulo">Tarjeta de presentación</h3>
+                <p class="etiqueta mb-1">HTML / CSS</p>
+                <p class="resumen" id="tarjeta-resumen">Una página de perfil que organiza la fotografía, el nombre y la presentación profesional.</p>
+              </div>
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li data-reveal="proyecto" data-aos-delay="50">
+            <a class="fila-proyecto" href="proyectos/la-buhardilla/index.html" aria-labelledby="buhardilla-titulo" aria-describedby="buhardilla-resumen">
+              <div>
+                <h3 id="buhardilla-titulo">La Buhardilla Mobiliario</h3>
+                <p class="etiqueta mb-1">HTML / CSS / Rediseño web</p>
+                <p class="resumen" id="buhardilla-resumen">Rediseño de una web de mobiliario a medida con páginas para el catálogo, la historia y el contacto.</p>
+              </div>
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li data-reveal="proyecto" data-aos-delay="100">
+            <a class="fila-proyecto" href="proyectos/senda-cafe/index.html" aria-labelledby="senda-titulo" aria-describedby="senda-resumen">
+              <div>
+                <h3 id="senda-titulo">Senda Café</h3>
+                <p class="etiqueta mb-1">HTML / CSS / Responsive</p>
+                <p class="resumen" id="senda-resumen">Una web de cafetería que adapta la navegación y la disposición de los contenidos según la pantalla.</p>
+              </div>
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <!-- La ruta relativa abre la demo desde el portfolio, tanto en local como en GitHub Pages. -->
+          <li data-reveal="proyecto" data-aos-delay="150">
+            <a class="fila-proyecto" href="proyectos/janus-web/index.html" aria-labelledby="janus-titulo" aria-describedby="janus-resumen">
+              <div>
+                <h3 id="janus-titulo">JANUS Web</h3>
+                <p class="etiqueta mb-1">Simulación web / Automatización</p>
+                <p class="resumen" id="janus-resumen">Demo interactiva que simula la preparación de equipos Windows con JANUS.</p>
+              </div>
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sobre mí. Desde 768 px, la cuadrícula deja un tercio al título y dos tercios
+         a los párrafos. En móvil se sigue el orden del HTML, con el título primero.
+         gy-2 controla la separación cuando se apilan. Animo solo los párrafos para
+         que el encabezado sirva de referencia al llegar a la sección. -->
+    <section class="container bloque" id="sobre-mi">
+      <div class="row gy-2">
+        <div class="col-md-4"><h2>Sobre mí.</h2></div>
+        <div class="col-md-8" data-reveal>
+          <p>Estudié Economía y trabajé en soporte TIC antes de dedicarme al desarrollo de software. Actualmente curso Desarrollo de Aplicaciones Multiplataforma.</p>
+          <p class="mb-0">Además de desarrollar aplicaciones, he implantado control de versiones e integración continua en mi departamento. JANUS nació al automatizar la preparación de los equipos que usábamos en soporte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades. El panel crema recupera el contraste del índice de proyectos
+         y agrupa tecnologías por el tipo de trabajo en el que las utilizo. -->
+    <section class="container" id="habilidades">
+      <div class="superficie-crema interior">
+        <h2>Habilidades.</h2>
+        <!-- En la lista de descripción, dt es el área y dd contiene sus tecnologías.
+             Cada div reúne una pareja para poder maquetarla como una fila con Grid.
+             Al cambiar el número de columnas del CSS, la relación sigue en el HTML. -->
+        <dl class="areas mb-0" data-reveal>
+          <div class="area"><dt>Aplicaciones y datos</dt><dd>PHP / Python / MySQL / Identidad digital</dd></div>
+          <div class="area"><dt>Interfaces web</dt><dd>HTML / CSS / JavaScript / Bootstrap</dd></div>
+          <div class="area"><dt>Automatización y despliegue</dt><dd>PowerShell / Git / Docker / Linux / CI/CD</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Contacto. Repito la proporción de Sobre mí para alinear los títulos.
+         El correo es la acción principal y GitHub ofrece acceso a mis repositorios. -->
+    <section class="container bloque" id="contacto">
+      <div class="row gy-2">
+        <div class="col-md-4"><h2>Contacto.</h2></div>
+        <div class="col-md-8" data-reveal>
+          <p>Puedes escribirme por correo o ver mi trabajo en GitHub.</p>
+          <!-- mailto prepara un borrador con el destinatario en la aplicación de correo
+               configurada por el visitante. Los dos controles son enlaces porque abren
+               destinos. Con flex-wrap pueden pasar a dos filas en una pantalla estrecha. -->
+          <div class="d-flex flex-wrap gap-2 gap-sm-3">
+            <a class="btn accion" href="mailto:abellancid@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> Enviarme un correo</a>
+            <a class="btn accion accion-secundaria" href="https://github.com/daniabe98"><i class="bi bi-github" aria-hidden="true"></i> GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- El pie enlaza al documento de diseño. Mantengo el enlace dentro del mismo
+       sitio para que se pueda consultar tanto en local como en GitHub Pages. -->
+  <footer class="container">
+    <div class="pie d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="etiqueta">Daniel Abellán</span>
+      <a href="diseno.html">Documento de diseño <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
+

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- El viewport es el área visible de la página. width=device-width usa el ancho
+       del dispositivo en píxeles CSS para maquetar. initial-scale=1 indica el zoom
+       inicial y hace que se apliquen las reglas para móvil al abrir la página. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Senda Café: café de especialidad, desayunos y algo rico para acompañar la pausa.">
+  <title>Senda Café | Una pausa en tu camino</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html"><span class="marca-icono">S</span><span><strong>Senda Café</strong><small>Café · cocina · buen momento</small></span></a>
+      <nav class="navegacion">
+        <a class="pagina-actual" href="index.html">Inicio</a>
+        <a href="servicios.html">Nuestra carta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero contenedor">
+      <div class="hero-texto">
+        <p class="etiqueta">Tu pausa, a tu manera</p>
+        <h1>Un buen café cambia el ritmo del día.</h1>
+        <p>En Senda Café servimos café de origen, desayunos sencillos y algo recién hecho para disfrutar sin mirar el reloj.</p>
+        <a class="boton" href="servicios.html">Echa un vistazo a la carta</a>
+      </div>
+      <!-- La foto principal partía de un PNG de 2,2 MB. Preparé dos versiones en WebP,
+           una de 480 píxeles de ancho (35 kB) y otra de 960 (90 kB).
+           src indica el archivo de respaldo si el navegador no usa srcset. En srcset,
+           480w y 960w indican cuánto mide cada archivo de ancho.
+
+           sizes le da al navegador una idea del espacio que ocupará la foto. Lee de
+           izquierda a derecha y usa la primera condición que se cumpla.
+           · Desde 72em, calcula unos 33rem porque el contenido ya tiene un ancho máximo.
+           · Desde 64em, calcula el 45 % del ancho de la ventana, porque la foto comparte
+             fila con el texto.
+           · Por debajo, calcula el 92 % del ancho porque la foto va debajo del texto
+             y ocupa casi toda la fila. En una ventana de 360 px, estima unos 331 px.
+
+           Con esa estimación y la densidad de la pantalla, el navegador decide qué
+           archivo descargar. Por eso un móvil con pantalla de alta densidad puede
+           pedir la versión de 960. El CSS ajusta el tamaño visible a su columna y
+           object-fit: cover rellena el recuadro recortando la foto sin estirarla.
+           alt describe la imagen para el lector de pantalla o si la foto no carga. -->
+      <img class="hero-imagen" src="img/cafe-principal-960.webp" srcset="img/cafe-principal-480.webp 480w, img/cafe-principal-960.webp 960w" sizes="(min-width: 72em) 33rem, (min-width: 64em) 45vw, 92vw" alt="Taza de café recién preparado">
+    </section>
+
+    <section class="seccion seccion-clara">
+      <div class="contenedor">
+        <p class="etiqueta">Pequeños placeres</p>
+        <h2>Lo sencillo, bien hecho</h2>
+        <p class="intro-seccion">Elegimos buenos ingredientes y preparamos cada pedido al momento.</p>
+        <!-- Las dos tarjetas usan un archivo WebP de unos 82 kB cada una. El PNG del
+             latte pesaba unos 703 kB y el de la barista, 2,1 MB. Aquí cada src apunta
+             a una sola versión. El CSS ajusta las fotos al ancho de su tarjeta y
+             usa el mismo recorte para las dos. Cada alt describe su propia foto. -->
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <img src="img/latte.webp" alt="Vaso de café con leche decorado con espuma">
+            <div class="tarjeta-texto"><h3>Café de origen</h3><p>Granos seleccionados y preparados con mimo, desde el espresso hasta el filtro.</p></div>
+          </article>
+          <article class="tarjeta">
+            <img src="img/barista.webp" alt="Barista preparando una bebida de café">
+            <div class="tarjeta-texto"><h3>Desayunos sin prisa</h3><p>Tostadas, bollería del día y bebidas para empezar la mañana a gusto.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="llamada contenedor">
+      <div><p class="etiqueta">Estamos cerca</p><h2>Guarda un ratito para ti</h2></div>
+      <a class="boton boton-claro" href="servicios.html">Descubre la carta</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p><strong>Senda Café</strong><br>Café de origen y cocina de temporada.</p>
+      <nav class="pie-enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Nuestra carta</a>
+        <a href="analisis.html">Análisis responsive</a>
+      </nav>
+      <p>© 2026 Senda Café</p>
+    </div>
+  </footer>
+</body>
+</html>

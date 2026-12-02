@@ -1,0 +1,110 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <!-- Aquí defino la codificación para tildes y ñ, la adaptación al ancho de pantalla y la descripción de la página. -->
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Accesorios, muebles y piezas decorativas para el hogar.">
+  <title>Decoración | La Buhardilla Mobiliario</title>
+
+  <link rel="icon" href="img/logolabuhardillasuperior2.png" sizes="any">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Este enlace apunta al id contenido de main. El CSS lo muestra al recibir el foco para saltar el menú con el teclado. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-region="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+
+        <span class="brand-mark">B</span>
+        <span class="brand-copy"><span class="brand-name">La Buhardilla</span><span class="brand-subtitle">Mobiliario · restauración · diseño</span></span>
+      </a>
+
+      <nav class="main-nav">
+
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="armarios.html">Armarios a medida</a></li>
+          <li><!-- La clase pagina-actual permite resaltar el enlace de la página abierta. --><a href="decoracion.html" class="pagina-actual">Decoración</a></li>
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="service-page container">
+
+    <section class="service-intro service-intro--decoracion">
+      <p class="eyebrow">Piezas para el hogar</p>
+
+      <h1 id="page-title"><span>Decoración</span><span>con carácter</span></h1>
+      <p>Accesorios y muebles que aportan personalidad a cada estancia y completan el ambiente con naturalidad.</p>
+    </section>
+
+    <nav class="service-switcher">
+      <a href="armarios.html">Armarios a medida</a>
+
+      <a href="decoracion.html" class="pagina-actual">Decoración</a>
+    </nav>
+
+    <section class="service-feature">
+
+      <figure class="service-image">
+
+        <img src="img/deco6.webp" alt="Selección de muebles y objetos decorativos para el hogar" width="1200" height="800">
+        <figcaption>Detalles que ayudan a dar forma a un ambiente propio.</figcaption>
+      </figure>
+      <div class="service-copy">
+        <p class="eyebrow">Objetos con presencia</p>
+
+        <h2 id="service-title">Detalles que completan un ambiente</h2>
+        <p>La decoración reúne piezas capaces de cambiar el tono de una estancia: muebles, accesorios y objetos elegidos por su forma y por el lugar que pueden ocupar en casa.</p>
+        <p>Una selección equilibrada deja espacio para que cada elemento se aprecie y para que el conjunto conserve una sensación acogedora.</p>
+        <a class="text-link" href="contacto.html">Cuéntanos qué buscas <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="service-note">
+      <p class="eyebrow">Una mirada personal</p>
+
+      <h2 id="service-note-title">El valor de los pequeños detalles</h2>
+      <p>Las texturas, las formas y los contrastes hacen que un espacio se sienta propio. Incorporar una pieza con intención permite renovar la estancia sin perder su carácter.</p>
+    </section>
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div class="newsletter-copy"><p class="eyebrow">Novedades del taller</p><h2 id="newsletter-title">Recibe noticias y promociones</h2><p>Novedades y promociones de La Buhardilla, directamente en tu correo.</p></div>
+
+      <!-- Los formularios solo tienen la parte HTML, sin un servicio de envío conectado. El navegador comprueba los campos required y el formato de los campos email antes de intentar enviarlos. -->
+      <form class="newsletter-form">
+
+        <!-- Relaciono cada label con su campo haciendo coincidir for e id. Pulsar la etiqueta también selecciona el campo. -->
+        <label for="newsletter-email">Correo electrónico</label>
+        <div class="form-row"><input id="newsletter-email" type="email" placeholder="tu@email.com" required><button class="button-link" type="submit">Suscribirme</button></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" data-region="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="footer-name" href="index.html">La Buhardilla Mobiliario</a><p>Mobiliario a medida, decoración y piezas con historia.</p></div>
+
+      <nav><h2>Explora</h2><ul class="footer-list"><li><a href="index.html">Inicio</a></li><li><a href="armarios.html">Armarios</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+
+      <nav><h2>Lo que hacemos</h2><ul class="footer-list"><li><a href="armarios.html">Armarios a medida</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia del negocio</a></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© La Buhardilla Mobiliario</p><p>Mobiliario, decoración y oficio desde 1996.</p></div>
+  </footer>
+</body>
+</html>

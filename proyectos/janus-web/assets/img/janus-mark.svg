@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Símbolo JANUS</title>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#fff"/>
+  <path d="M16 13h8v6h-2v13a7 7 0 0 1-7 7h-3v-6h3a1 1 0 0 0 1-1V19h-2z" fill="#0876c9"/>
+  <path d="M32 13h-8v6h2v13a7 7 0 0 0 7 7h3v-6h-3a1 1 0 0 1-1-1V19h2z" fill="#164c83"/>
+</svg>

@@ -1,0 +1,663 @@
+
+* {
+    box-sizing: border-box;
+}
+
+/* :root selecciona <html>. Las variables que declaro aquí se heredan en las tres páginas.
+   El número del nombre indica cuántos pasos de 0.25rem hay. Con letra raíz de 16px, cada
+   paso equivale a 4px. Si el navegador usa 20px, pasa a 5px y toda la escala crece a la vez.
+   Uso var() para recuperar los mismos pasos en margen, relleno y huecos de Grid o Flexbox. */
+:root {
+    /* El número del nombre cuenta pasos de 0.25rem. Por ejemplo, --espacio-6 son seis
+       pasos: 1.5rem, o 24px con raíz de 16px. Uso pasos pequeños dentro de cada grupo,
+       como la marca y su subtítulo, y pasos más grandes entre tarjetas y secciones.
+       Margen separa un elemento de lo que tiene fuera, padding deja sitio en su interior
+       y gap separa los hijos de Flexbox o Grid. Al compartir escala, la separación
+       transmite qué piezas van juntas y es más fácil mantener el ritmo de las páginas.
+       Cada media query elige otro paso entero donde hay más sitio. Una medida fluida para
+       esos huecos podría dar 19.2px, que queda entre pasos de la escala. */
+    --espacio-1: 0.25rem;
+    --espacio-2: 0.5rem;
+    --espacio-3: 0.75rem;
+    --espacio-4: 1rem;
+    --espacio-5: 1.25rem;
+    --espacio-6: 1.5rem;
+    --espacio-7: 1.75rem;
+    --espacio-8: 2rem;
+    --espacio-10: 2.5rem;
+    --espacio-11: 2.75rem;
+    --espacio-12: 3rem;
+    --espacio-15: 3.75rem;
+    --espacio-18: 4.5rem;
+
+    /* Los colores se nombran por lo que hacen. El crema recuerda al papel, el blanco
+       separa la cabecera y la sección clara, y el texto casi negro mantiene la lectura.
+       El gris cálido da un segundo nivel a los párrafos y el terracota destaca acciones
+       y etiquetas sin competir con las fotos. --sobre-acento es el texto que va encima
+       del terracota. El verde oscuro del pie distingue el cierre de la página. */
+    color-scheme: light;
+    --fondo: #f5f1e8;
+    --superficie: #fff;
+    --texto: #292923;
+    --secundario: #625f55;
+    --borde: #e4dfd2;
+    --acento: #a1462b;
+    --acento-hover: #79351f;
+    --sobre-acento: #fff;
+    --fondo-pie: #30392f;
+    --texto-pie: #f1eee5;
+}
+
+body {
+    margin: 0;
+    color: var(--texto);
+    background: var(--fondo);
+    font-family: Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Pongo también los párrafos y las listas del análisis en la escala. Así no dependo
+   de los márgenes e indentaciones que aplique el navegador por defecto. */
+p {
+    margin-block: 0 var(--espacio-4);
+}
+
+/* El padding deja un margen por dentro sin tener que calcular el ancho. Con border-box
+   el padding cabe dentro del 100%. max-width limita el ancho y margin-inline centra la caja. */
+.contenedor {
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: var(--espacio-4);
+    margin-inline: auto;
+}
+
+/* En el HTML, <header class="cabecera"> contiene un div con la marca y el menú. Quito la
+   altura fija para que la cabecera pueda crecer cuando esos dos bloques se apilan. */
+.cabecera {
+    background: var(--superficie);
+    border-bottom: 0.0625rem solid var(--borde);
+}
+
+/* Son dos Flexbox distintos. El div .cabecera-interior coloca sus hijos directos, el
+   enlace .marca y el <nav>. A su vez, el <nav class="navegacion"> coloca sus propios hijos,
+   los enlaces Inicio y Nuestra carta. Con flex-direction: column, cada grupo se ordena
+   de arriba abajo en móvil, siguiendo el orden del HTML. */
+.cabecera-interior,
+.navegacion {
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera-interior {
+    gap: var(--espacio-3);
+    padding-block: var(--espacio-3);
+}
+
+/* El enlace .marca contiene dos <span>: el cuadrado con la S y el grupo con el nombre y
+   el subtítulo. Flexbox los deja en una sola fila (row es la dirección por defecto).
+   align-items: center centra los dos en altura. align-self afecta al enlace entero dentro
+   de .cabecera-interior. flex-start lo coloca al principio del eje transversal: a la
+   izquierda cuando la cabecera es una columna y arriba cuando es una fila. En móvil así
+   la caja del enlace queda del ancho de la marca, sin estirarse por toda la cabecera. */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-3);
+    align-self: flex-start;
+}
+
+.marca-icono {
+    /* Este <span> es hijo directo del enlace .marca y comparte la fila con el texto.
+       Los hijos de Flexbox pueden encogerse si falta ancho (flex-shrink vale 1 por
+       defecto). Con 0, la S conserva el ancho del cuadrado aunque el nombre se ajuste
+       en el otro <span>. Ese 0 afecta al ancho aquí porque .marca va en fila. */
+    flex-shrink: 0;
+    width: var(--espacio-12);
+    height: var(--espacio-12);
+    /* inline-grid permite que un <span> cree una cuadrícula interna y mantenga su
+       comportamiento en línea si se usa dentro de texto. Aquí su padre es Flexbox:
+       coloca el cuadrado junto al nombre y trata su caja exterior como un bloque.
+       La cuadrícula interior sí se mantiene y place-items: center centra la S en
+       horizontal y en vertical. */
+    display: inline-grid;
+    place-items: center;
+    color: var(--sobre-acento);
+    background: var(--acento);
+    font: 1.875rem Georgia, serif;
+}
+
+/* El <strong> del nombre y el <small> del subtítulo suelen ir en línea. Al darles
+   display: block, cada uno empieza en su propia línea dentro del segundo <span>. */
+.marca strong {
+    display: block;
+    font: bold 1.4375rem/1.2 Georgia, serif;
+}
+
+.marca small {
+    display: block;
+    margin-top: var(--espacio-1);
+    color: var(--secundario);
+    font-size: 0.75rem;
+}
+
+/* Estos elementos son enlaces <a> en el HTML, también los que tienen aspecto de botón.
+   inline-flex crea una caja que, en el flujo normal, puede medir lo que ocupa el texto
+   y el relleno. Por dentro, align-items: center centra el texto en altura. Si el enlace
+   está dentro de un menú Flexbox, el menú sigue decidiendo dónde se coloca su caja.
+   Los mínimos de 2.75rem dejan una zona de 44px por lado con letra raíz de 16px. */
+.navegacion a,
+.boton,
+.enlace,
+.pie a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--espacio-11);
+    min-width: var(--espacio-11);
+}
+
+.navegacion a {
+    padding-inline: var(--espacio-3);
+    font-size: 1rem;
+}
+
+/* En la cabecera marco el enlace de su propia página con .pagina-actual. Así puedo
+   subrayarlo y darle el color de acento. :hover se activa al pasar el puntero. */
+.navegacion a:hover,
+.navegacion .pagina-actual,
+.enlace {
+    color: var(--acento);
+}
+
+.navegacion .pagina-actual,
+.enlace,
+.pie a {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+
+/* Cuando llego a un enlace con Tab, el contorno me indica qué enlace puedo abrir. */
+a:focus-visible {
+    outline: 0.125rem solid currentColor;
+    outline-offset: var(--espacio-1);
+}
+
+/* En index.html, .hero contiene el div .hero-texto y la <img>. En servicios.html,
+   cada .servicio contiene una <img> y el div .servicio-texto. Grid los coloca en celdas.
+   En móvil hay una sola columna, así que aparecen uno debajo del otro en el orden del
+   HTML. En escritorio uso dos columnas de igual ancho y align-items: center centra
+   verticalmente la foto y el texto en esa fila. gap separa sus cajas. */
+.hero,
+.servicio {
+    display: grid;
+    align-items: center;
+    gap: var(--espacio-5);
+    padding-block: var(--espacio-6);
+}
+
+.etiqueta {
+    margin: 0 0 var(--espacio-3);
+    color: var(--acento);
+    font-size: 0.8125rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, serif;
+    line-height: 1.15;
+}
+
+/* clamp() calcula primero el valor central y lo mantiene entre el mínimo y el máximo.
+   En el h1, 2rem dejan sitio al texto en móvil y 3rem mantienen el tamaño de la maqueta
+   de escritorio. Elegí 1.5rem + 2vw para sumar una base que sigue la letra del navegador
+   y un 2% del ancho de la ventana. A 768px, con raíz de 16px, da 24 + 15.36 = 39.36px.
+   En h2 y h3 uso límites más bajos para que se vea qué título tiene prioridad. */
+h1 {
+    margin: 0 0 var(--espacio-5);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+h2 {
+    margin: 0 0 var(--espacio-4);
+    font-size: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
+}
+
+h3 {
+    margin: 0 0 var(--espacio-2);
+    font-size: clamp(1.25rem, 1rem + 0.75vw, 1.5rem);
+}
+
+/* El signo > pide que el <p> sea hijo directo de .hero-texto.
+   :not(.etiqueta) deja fuera «Tu pausa, a tu manera» para que siga en terracota. */
+.hero-texto > p:not(.etiqueta),
+.encabezado-pagina > p:last-child,
+.servicio-texto p:not(.etiqueta),
+.intro-seccion,
+.tarjeta-texto p {
+    color: var(--secundario);
+}
+
+.hero-texto > p:not(.etiqueta) {
+    margin: 0 0 var(--espacio-6);
+}
+
+/* Una <img> se comporta en línea por defecto y suele dejar un hueco debajo, como el
+   que se reserva para letras como la g. Con display: block la foto de cada tarjeta
+   toca la caja de texto. max-width y height: auto permiten que se reduzca. En las fotos
+   de la maqueta, aspect-ratio da forma a la caja y object-fit: cover la llena recortando
+   la foto sin estirarla. */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.hero-imagen,
+.tarjeta img,
+.servicio > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.tarjeta img {
+    aspect-ratio: 16 / 10;
+}
+
+.boton {
+    /* El texto queda centrado también en horizontal si la caja es más ancha que él. */
+    justify-content: center;
+    padding: var(--espacio-3) var(--espacio-5);
+    background: var(--acento);
+    color: var(--sobre-acento);
+    font-weight: bold;
+    font-size: 0.9375rem;
+    text-align: center;
+}
+
+.boton-claro {
+    background: var(--superficie);
+    color: var(--acento);
+}
+
+/* Uso el color de hover también con teclado. El contorno del botón usa el color del texto
+   general para que se vea sobre el fondo que lo rodea. */
+.boton:hover,
+.boton:focus-visible {
+    background: var(--acento-hover);
+    color: var(--sobre-acento);
+}
+
+.boton:focus-visible {
+    outline-color: var(--texto);
+}
+
+/* La separación entre secciones es mayor que la que hay dentro de una tarjeta. Empiezo
+   con siete pasos, que son 28px a 16px de raíz, y aumento a 40px y 72px en los cortes.
+   Los cambios son discretos para que el relleno siempre pertenezca a la escala. */
+.seccion,
+.llamada,
+.encabezado-pagina {
+    padding-block: var(--espacio-7);
+}
+
+.seccion-clara {
+    background: var(--superficie);
+}
+
+.intro-seccion,
+.tarjeta-texto p,
+.encabezado-pagina > p:last-child,
+.llamada h2,
+.pie p {
+    margin: 0;
+}
+
+/* Dentro de <div class="tarjetas"> hay dos <article class="tarjeta">. Grid coloca cada
+   artículo en una celda y permite darles columnas iguales en tableta. En móvil, una
+   columna evita el desbordamiento que provocaban los 535px fijos de cada tarjeta. */
+.tarjetas {
+    display: grid;
+    gap: var(--espacio-4);
+    margin-top: var(--espacio-6);
+}
+
+.tarjeta {
+    background: var(--fondo);
+}
+
+.tarjeta-texto {
+    padding: var(--espacio-4);
+}
+
+/* En .llamada, Flexbox coloca el div con el título y el enlace que hace de botón.
+   En .pie-interior coloca los párrafos y el <nav> del pie. En móvil van en columna
+   y align-items: flex-start los pega al borde izquierdo. Así el botón conserva
+   su propio ancho en vez de estirarse hasta el otro lado. */
+.llamada,
+.pie-interior {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espacio-4);
+}
+
+.pie {
+    padding-block: var(--espacio-6);
+    background: var(--fondo-pie);
+    color: var(--texto-pie);
+    font-size: 0.875rem;
+}
+
+/* Este <nav> tiene tres enlaces. En el pie pueden compartir fila desde móvil. Con wrap,
+   si el ancho no alcanza, el siguiente enlace pasa entero a una fila nueva. En gap, el
+   primer número separa filas y el segundo separa los enlaces dentro de cada fila. */
+.pie-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espacio-4);
+}
+
+/* En analisis.html el enlace a la propia página está en el pie. Como los tres
+   enlaces ya van subrayados, marco el actual en negrita sobre el fondo verde. */
+.pie .pagina-actual {
+    font-weight: bold;
+}
+
+/* En la carta, el título tenía 800px de ancho y el texto 700px. max-width pone un tope al ancho
+   de lectura en ch, una unidad que se basa en el ancho del cero de la fuente. En móvil ambos
+   bloques pueden ser más estrechos y el texto pasa a la línea siguiente. */
+.encabezado-pagina h1 {
+    max-width: 24ch;
+}
+
+.encabezado-pagina > p:last-child,
+.servicio-texto {
+    max-width: 62ch;
+}
+
+.enlace {
+    font-weight: bold;
+}
+
+.enlace:hover {
+    color: var(--acento-hover);
+}
+
+/* La tabla del análisis ocupa el ancho disponible y reparte las celdas con table-layout: fixed.
+   En móvil dejo que el texto se parta cuando una palabra sea más ancha que su celda. */
+.analisis {
+    padding-bottom: var(--espacio-8);
+    overflow-wrap: anywhere;
+}
+
+/* El signo + aplica el margen a una sección que viene justo después de otra. */
+.analisis section + section {
+    margin-top: var(--espacio-10);
+}
+
+.analisis blockquote {
+    margin: var(--espacio-4) 0;
+    padding-inline-start: var(--espacio-4);
+    border-inline-start: 0.25rem solid var(--acento);
+}
+
+.analisis table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.analisis caption {
+    margin-bottom: var(--espacio-3);
+    font-weight: bold;
+    text-align: start;
+}
+
+.analisis th,
+.analisis td {
+    padding: var(--espacio-1);
+    border: 0.0625rem solid var(--borde);
+    vertical-align: top;
+    text-align: start;
+}
+
+.analisis th {
+    background: var(--superficie);
+}
+
+.analisis ol,
+.analisis ul {
+    margin-block: 0 var(--espacio-4);
+    padding-inline-start: var(--espacio-6);
+}
+
+.analisis li + li {
+    margin-top: var(--espacio-5);
+}
+
+/* Cada <li> de la lista .decisiones es una ficha. Con Grid puedo apilarlas en móvil
+   y repartirlas en dos columnas en tableta. El HTML sigue siendo una lista. */
+.analisis .decisiones {
+    display: grid;
+    gap: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+}
+
+.analisis .decisiones li {
+    margin: 0;
+    padding: var(--espacio-4);
+    background: var(--superficie);
+    border-inline-start: var(--espacio-1) solid var(--acento);
+}
+
+.decisiones p,
+.analisis blockquote p {
+    margin: 0;
+}
+
+.analisis table {
+    margin-block-end: var(--espacio-4);
+}
+
+.ejemplo-css {
+    padding: var(--espacio-4);
+    background: var(--superficie);
+}
+
+/* Cada <li> de .muestras-color lleva el nombre de un color. Uso Flexbox para que
+   cada muestra mida lo que pide su etiqueta y wrap para pasarlas a otra fila si hace falta. */
+.analisis .muestras-color {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    padding: 0;
+    list-style: none;
+}
+
+.analisis .muestras-color li {
+    margin: 0;
+    padding: var(--espacio-2) var(--espacio-3);
+    border: 0.0625rem solid var(--borde);
+    font-weight: bold;
+}
+
+.muestra-fondo {
+    background: var(--fondo);
+}
+
+.muestra-superficie {
+    background: var(--superficie);
+}
+
+.muestra-acento {
+    background: var(--acento);
+    color: var(--sobre-acento);
+}
+
+.muestra-pie {
+    background: var(--fondo-pie);
+    color: var(--texto-pie);
+}
+
+.pie .nota-ia {
+    margin-block-start: var(--espacio-4);
+    padding-inline: var(--espacio-4);
+    text-align: center;
+}
+
+/* Mobile first significa que las reglas de arriba ya sirven para móvil. min-width incluye
+   el propio valor del corte. 37.5em equivalen a 600px con el tamaño de letra inicial de
+   16px. En una media query, em toma ese tamaño inicial del navegador. Aquí el menú y
+   las tarjetas ganan sitio para ir en fila, y los huecos aumentan en pasos de la escala. */
+@media (min-width: 37.5em) {
+    .analisis .decisiones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contenedor {
+        padding-inline: var(--espacio-6);
+    }
+
+    .hero,
+    .servicio {
+        gap: var(--espacio-8);
+        padding-block: var(--espacio-10);
+    }
+
+    .seccion,
+    .llamada,
+    .encabezado-pagina {
+        padding-block: var(--espacio-10);
+    }
+
+
+    .tarjeta-texto {
+        padding: var(--espacio-5);
+    }
+
+    .analisis th,
+    .analisis td {
+        padding: var(--espacio-2);
+    }
+
+    /* row coloca los <a> uno al lado del otro. wrap permite llevar el siguiente enlace
+       a otra fila si ya no cabe, por ejemplo, si el usuario aumenta la letra. */
+    .navegacion {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0 var(--espacio-2);
+    }
+
+    .tarjetas {
+        /* 1fr reparte el espacio sobrante a partes iguales. El mínimo 0 permite que
+           cada columna se encoja cuando su contenido sea más ancho que el espacio disponible. */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--espacio-5);
+    }
+
+    /* En una fila, align-items centra en vertical y justify-content reparte el
+       espacio en horizontal. space-between deja el sobrante entre las cajas: en
+       .llamada empuja el título y el botón hacia extremos opuestos si comparten fila. */
+    .llamada,
+    .pie-interior {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* A partir de 64em (1024px con base inicial de 16px) pongo la marca junto al menú. El hero y los servicios pasan a dos
+   columnas flexibles. En el segundo servicio coloco la foto a la derecha con Grid. Como la
+   imagen no es interactiva, el orden del foco de teclado sigue siendo el del HTML. */
+@media (min-width: 64em) {
+    .contenedor {
+        padding-inline: var(--espacio-8);
+    }
+
+    .hero,
+    .servicio {
+        gap: var(--espacio-12);
+        padding-block: var(--espacio-15);
+    }
+
+    .seccion,
+    .llamada,
+    .encabezado-pagina {
+        padding-block: var(--espacio-18);
+    }
+
+    .tarjetas {
+        gap: var(--espacio-8);
+    }
+
+    .tarjeta-texto {
+        padding: var(--espacio-6);
+    }
+
+    .analisis th,
+    .analisis td {
+        padding: var(--espacio-3);
+    }
+
+    /* Ahora el enlace .marca y el <nav> son los dos hijos de una fila; space-between
+       deja libre el espacio entre ellos. Dentro del menú, flex-end junta los enlaces
+       hacia el final de la fila (a la derecha), si queda espacio dentro del <nav>. */
+    .cabecera-interior {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .navegacion {
+        justify-content: flex-end;
+    }
+
+    .hero,
+    .servicio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* grid-area marca fila y columna. En el segundo servicio, la foto va a la columna
+       2 y .servicio-texto a la 1. En móvil sigue valiendo el orden del HTML. */
+    .servicio-invertido > img {
+        grid-area: 1 / 2;
+    }
+
+    .servicio-invertido .servicio-texto {
+        grid-area: 1 / 1;
+    }
+}
+
+/* El primer :root define la paleta clara. Si el navegador recibe la preferencia de
+   tema oscuro, entra esta media query y el segundo :root selecciona el mismo <html>.
+   Como tiene la misma especificidad y está después, sus colores ganan en la cascada.
+   Por ejemplo, el botón sigue usando var(--acento), que pasa de terracota a coral.
+   --sobre-acento cambia a marrón oscuro para que el texto se lea sobre el coral.
+   color-scheme: dark avisa al navegador para que adapte sus propios controles. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --fondo: #211f1a;
+        --superficie: #302a23;
+        --texto: #f5f1e8;
+        --secundario: #cfc5b5;
+        --borde: #62584a;
+        --acento: #ffaf8f;
+        --acento-hover: #ffc7b0;
+        --sobre-acento: #321e16;
+        --fondo-pie: #283128;
+    }
+}

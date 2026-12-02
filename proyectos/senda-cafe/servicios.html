@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cafés, desayunos y meriendas de Senda Café.">
+  <title>Nuestra carta | Senda Café</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="index.html"><span class="marca-icono">S</span><span><strong>Senda Café</strong><small>Café · cocina · buen momento</small></span></a>
+      <nav class="navegacion">
+        <a href="index.html">Inicio</a>
+        <a class="pagina-actual" href="servicios.html">Nuestra carta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="encabezado-pagina contenedor">
+      <p class="etiqueta">Para cualquier momento</p>
+      <h1>Una carta pequeña, llena de cosas buenas</h1>
+      <p>Clásicos del café, desayunos tranquilos y caprichos para media tarde.</p>
+    </section>
+
+    <!-- Las dos fotos de la carta usan el mismo sistema. Reduje los PNG originales de
+         1536 a 960 píxeles de ancho y los guardé como WebP. Así, la foto de los granos
+         pasó de unos 2,2 MB a 94 kB y la del cappuccino, de 2,5 MB a 119 kB.
+         Cada src apunta a su archivo WebP y cada alt describe lo que se ve.
+         El CSS hace que la foto llene su caja y la recorta sin deformarla cuando
+         pasa de estar apilada en móvil a compartir fila con el texto en escritorio. -->
+    <section class="servicio contenedor">
+      <img src="img/grano.webp" alt="Granos de café tostados listos para preparar">
+      <div class="servicio-texto"><p class="etiqueta">De la finca a la taza</p><h2>Cafés para descubrir</h2><p>Preparamos espresso, cappuccino, flat white y café filtrado con granos de temporada. Cada origen tiene un aroma propio: pregunta al equipo y te ayudamos a encontrar tu favorito.</p><p>También tenemos bebidas vegetales y opciones sin cafeína para que cada cual encuentre su taza.</p><a class="enlace" href="index.html">Conoce Senda Café →</a></div>
+    </section>
+
+    <section class="servicio servicio-invertido contenedor">
+      <img src="img/capuchino.webp" alt="Cappuccino cremoso servido en una taza">
+      <div class="servicio-texto"><p class="etiqueta">Algo rico para acompañar</p><h2>Desayunos y meriendas</h2><p>Servimos tostadas con ingredientes de temporada, bollería recién llegada y algunos dulces hechos en casa. La carta cambia un poco según el día y lo que encontramos en el mercado.</p><p>Pide algo para llevar si vas con prisa, o quédate un rato si el día te lo permite.</p><a class="enlace" href="index.html">Volver a la portada →</a></div>
+    </section>
+
+    <section class="llamada contenedor"><div><p class="etiqueta">El aroma te guía</p><h2>Te esperamos para tu próxima pausa</h2></div><a class="boton boton-claro" href="index.html">Volver al inicio</a></section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interior">
+      <p><strong>Senda Café</strong><br>Café de origen y cocina de temporada.</p>
+      <nav class="pie-enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Nuestra carta</a>
+        <a href="analisis.html">Análisis responsive</a>
+      </nav>
+      <p>© 2026 Senda Café</p>
+    </div>
+  </footer>
+</body>
+</html>

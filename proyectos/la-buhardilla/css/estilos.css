@@ -1,0 +1,1658 @@
+/* Esta hoja se comparte entre las páginas mediante sus clases HTML.
+   rem toma como referencia la letra del elemento raíz; vw es el 1% del ancho
+   de la ventana y ch se basa en el ancho del carácter 0 de la fuente.
+   Explico las funciones y las distribuciones junto al bloque donde se usan. */
+
+/* En todas las páginas hay cajas con ancho, relleno y borde, como los campos
+   del formulario. border-box incluye esas partes dentro del ancho declarado:
+   un input al 100% no se ensancha por añadirle padding. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f3eb;
+  color: #302d25;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+/* Esta base se aplica a todas las fotos del HTML. max-width evita que superen
+   su contenedor y display: block elimina el hueco de línea que suelen dejar
+   las imágenes cuando se comportan como texto. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Los enlaces del menú y los controles de contacto necesitan indicar dónde
+   está el foco al usar el teclado. :focus-visible muestra ese contorno cuando
+   el navegador considera necesario señalarlo; outline no ocupa espacio
+   en la distribución y outline-offset lo separa del borde. */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #9b4f37;
+  outline-offset: 4px;
+}
+
+/* La clase container aparece en la cabecera, el contenido y el pie del HTML.
+   calc(100% - 3rem) calcula el ancho disponible restando espacio para los lados.
+   max-width limita las líneas en pantallas grandes y los dos márgenes auto
+   reparten el espacio sobrante para centrar esas zonas con la misma alineación. */
+.container {
+  width: calc(100% - 3rem);
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Es el enlace "Saltar al contenido" que aparece antes del header en cada HTML.
+   position: absolute lo saca de la distribución y translateY(-180%) lo desplaza
+   hacia arriba un 180% de su propia altura. Al recibir :focus vuelvo a cero
+   para mostrarlo. z-index permite que se vea por encima de la cabecera. */
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 1rem;
+  left: 1rem;
+  padding: .7rem 1rem;
+  transform: translateY(-180%);
+  background: #fffdf8;
+  color: #302d25;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  border-bottom: 1px solid #ddd4c5;
+}
+
+/* Este div contiene dos elementos: el enlace brand y el nav principal.
+   Flex los coloca en una fila; space-between lleva cada uno a un extremo
+   y align-items los centra en altura aunque el logotipo y el menú midan distinto.
+   Más abajo, a 800px, cambio la fila a columna para que no se amontonen. */
+.header-inner {
+  display: flex;
+  min-height: 96px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Dentro del enlace brand están la B y brand-copy. Flex mantiene la B junto
+   al nombre. En brand-mark uso Grid para centrar la letra en su cuadrado;
+   en brand-copy, Grid coloca los dos span (nombre y subtítulo) uno debajo del otro. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-items: center;
+  border: 1px solid #9b4f37;
+  color: #723a2b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+}
+
+.brand-copy {
+  display: grid;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+}
+
+.brand-subtitle {
+  margin-top: .35rem;
+  color: #70695c;
+  font-size: .62rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* La lista del nav se repite en todas las páginas. Flex coloca sus li en fila
+   y flex-wrap deja que salten de línea si no caben. clamp(.9rem, 2vw, 1.8rem)
+   hace que el hueco siga el 2% del ancho de la ventana, con un mínimo de .9rem
+   y un máximo de 1.8rem, para no separar demasiado ni juntar los enlaces. */
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(.9rem, 2vw, 1.8rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  color: #514c41;
+  font-size: .88rem;
+  text-decoration: none;
+  text-underline-offset: .35rem;
+}
+
+/* :hover responde al pasar el ratón. pagina-actual es la clase que lleva
+   en cada HTML el enlace de esa página: mantiene el mismo resaltado aunque
+   el ratón esté en otro sitio, para identificar dónde estamos. */
+.main-nav a:hover, .main-nav a.pagina-actual {
+  color: #723a2b;
+  text-decoration: underline;
+}
+
+/* En index.html, hero tiene hero-copy y la figura de la fachada como hijos.
+   Grid crea dos columnas: .88fr para el texto y 1.12fr para dar más sitio a la foto.
+   fr reparte el espacio que queda tras descontar el gap. Los clamp del hueco
+   y del relleno aumentan el espacio con la ventana, pero sin superar sus límites. */
+.hero {
+  display: grid;
+  grid-template-columns: .88fr 1.12fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  padding-top: clamp(3rem, 7vw, 6.5rem);
+  padding-bottom: clamp(3rem, 7vw, 6.5rem);
+}
+
+.eyebrow {
+  margin: 0 0 .85rem;
+  color: #723a2b;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+/* El título largo de inicio necesita partirse en varias líneas. 11ch limita
+   su ancho tomando como referencia el carácter 0 de la fuente, no un número
+   exacto de letras. clamp(3rem, 6vw, 5.4rem) adapta el tamaño al ancho de pantalla
+   sin bajar de 3rem ni superar 5.4rem. Las páginas de servicio y contacto
+   ajustan después este ancho según sus propios títulos. */
+h1 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  letter-spacing: -.045em;
+  line-height: .99;
+}
+
+.hero-description {
+  max-width: 40rem;
+  margin: 1.4rem 0 1.8rem;
+  color: #70695c;
+  font-size: 1.02rem;
+}
+
+/* Esta clase está en los button de "Enviar mensaje" y "Suscribirme" del HTML.
+   inline-flex centra su contenido sin obligar al botón a ocupar toda la fila.
+   La altura mínima deja superficie para pulsarlo. transition anima solo el fondo
+   y el borde al cambiar con :hover: .18s es la duración y ease suaviza el ritmo. */
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 46px;
+  padding: .7rem 1rem;
+  border: 1px solid #9b4f37;
+  background: #9b4f37;
+  color: #fffdf8;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.button-link:hover {
+  border-color: #723a2b;
+  background: #723a2b;
+}
+
+/* Las figuras llevan un marco con espacio interior en los cuatro lados. */
+.hero-image {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #9b4f37;
+}
+
+/* La foto ocupa el ancho disponible y se muestra completa, sin recortes. */
+.hero-image img {
+  width: 100%;
+  height: clamp(320px, 42vw, 520px);
+  object-fit: contain;
+}
+
+.hero-image figcaption {
+  padding-top: .6rem;
+  color: #70695c;
+  font-size: .74rem;
+}
+
+.work-section {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  background: #fffdf8;
+}
+
+/* En el apartado de trabajos de index.html hay un div con el título y otro
+   párrafo de introducción. Flex los separa hacia los extremos y align-items: end
+   alinea su parte inferior. A 800px los apilo para dejar espacio al título. */
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.3rem;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: .55rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  letter-spacing: -.025em;
+  line-height: 1.1;
+}
+
+.section-intro {
+  max-width: 30ch;
+  margin: 0;
+  color: #70695c;
+  font-size: .92rem;
+}
+
+/* Aquí se colocan los dos article de index.html: armarios y restauración.
+   Cada minmax(0, 1fr) define una columna con mínimo cero y una parte del espacio
+   restante como tamaño flexible. Así ambas tarjetas tienen el mismo ancho
+   y su contenido no fuerza una columna mayor. A 540px pasan a una sola columna. */
+.work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.3rem;
+}
+
+.work-card {
+  min-width: 0;
+}
+
+/* Las fotos de las tarjetas conservan su encuadre al pasar el raton. */
+.work-image-link {
+  display: block;
+  overflow: hidden;
+  background: #ddd4c5;
+}
+
+.work-image-link img {
+  width: 100%;
+  height: clamp(210px, 25vw, 310px);
+  object-fit: contain;
+}
+
+/* Debajo de cada foto, este div contiene un h3 y un párrafo. Flex con wrap
+   permite ponerlos en una fila o pasar el párrafo a la siguiente si falta ancho.
+   baseline alinea la base de sus letras aunque tengan distinto tamaño. */
+.work-card-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1rem;
+  padding-top: .95rem;
+}
+
+.work-card h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.work-card h3 a {
+  text-decoration-color: transparent;
+  text-underline-offset: .22rem;
+  transition: text-decoration-color .18s ease;
+}
+
+/* En los enlaces de las tarjetas el subrayado parte de un color transparente.
+   currentColor toma el color actual del propio texto, de modo que al pasar
+   el ratón el subrayado aparece a juego sin repetir un código de color. */
+.work-card h3 a:hover {
+  color: #723a2b;
+  text-decoration-color: currentColor;
+}
+
+/* El signo > selecciona un hijo directo y :last-child exige que sea el último:
+   en estas tarjetas es el párrafo que acompaña al h3. flex: 1 1 10rem permite
+   crecer, encogerse y partir de una base de 10rem. min-width: 0 y overflow-wrap
+   evitan que una palabra larga ensanche la tarjeta o sobresalga. */
+.work-card-copy > p:last-child {
+  min-width: 0;
+  flex: 1 1 10rem;
+  margin: 0;
+  color: #70695c;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+
+.service-page {
+  padding-top: clamp(2.8rem, 6vw, 5.5rem);
+  padding-bottom: clamp(2.8rem, 6vw, 5.5rem);
+}
+
+.service-intro {
+  max-width: 790px;
+  margin-bottom: 2rem;
+}
+
+/* Armarios y Decoración comparten service-intro, pero decoracion.html añade
+   esta segunda clase. Amplío solo esa introducción porque su h1 contiene dos
+   span: "Decoración" y "con carácter". display: block en esos span conserva
+   una línea para cada parte, sin cambiar el título de armarios. */
+.service-intro--decoracion {
+  max-width: 1160px;
+}
+
+.service-intro h1 {
+  max-width: 15ch;
+}
+
+.service-intro--decoracion h1 {
+  max-width: 26ch;
+}
+
+.service-intro--decoracion h1 span {
+  display: block;
+}
+
+.service-intro > p:last-child {
+  max-width: 58ch;
+  margin: 1.25rem 0 0;
+  color: #70695c;
+  font-size: 1.08rem;
+}
+
+/* Es el nav con los enlaces a Armarios y Decoración, situado después del título
+   en ambas páginas. Flex y wrap permiten que los enlaces se repartan en filas
+   si falta sitio. La regla siguiente usa pagina-actual para señalar el servicio
+   abierto, igual que el menú principal, pero aquí con un borde. */
+.service-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.service-switcher a {
+  padding: .55rem .9rem;
+  border: 1px solid #ddd4c5;
+  color: #514c41;
+  font-size: .84rem;
+  text-decoration: none;
+  text-underline-offset: .25rem;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.service-switcher a:hover, .service-switcher a.pagina-actual {
+  border-color: #9b4f37;
+  color: #723a2b;
+}
+
+/* En armarios.html y decoracion.html esta section contiene una figure y
+   service-copy. La foto recibe 1.1fr y el texto .9fr; minmax(18rem, .9fr)
+   reserva un ancho mínimo para leer el texto. Antes de que ese mínimo resulte
+   demasiado ancho, la regla de 800px cambia la sección a una sola columna. */
+.service-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.service-image {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #9b4f37;
+}
+
+.service-image img {
+  width: 100%;
+  height: clamp(300px, 42vw, 500px);
+  object-fit: contain;
+  background: #ddd4c5;
+}
+
+.service-image figcaption {
+  padding-top: .6rem;
+  color: #70695c;
+  font-size: .75rem;
+}
+
+.service-copy {
+  max-width: 37rem;
+}
+
+.service-copy h2, .service-note h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+}
+
+/* :not(.eyebrow) excluye el pequeño texto introductorio de service-copy:
+   solo los otros párrafos reciben este estilo. En service-note selecciono
+   el último párrafo directo. Así el texto de lectura comparte aspecto
+   sin cambiar el destacado que aparece antes del título. */
+.service-copy p:not(.eyebrow), .service-note > p:last-child {
+  color: #70695c;
+}
+
+.service-copy .text-link {
+  margin-top: .65rem;
+}
+
+/* Es el apartado final "El espacio marca el comienzo" o "El valor de los
+   pequeños detalles", según la página. El margen superior con clamp separa
+   esta conclusión del bloque de foto y texto. auto centra la caja y el ancho
+   máximo evita líneas demasiado largas cuando se ve en una pantalla grande. */
+.service-note {
+  max-width: 760px;
+  margin: clamp(4rem, 9vw, 8rem) auto 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid #ddd4c5;
+  border-bottom: 1px solid #ddd4c5;
+}
+
+.service-note h2 {
+  max-width: 18ch;
+}
+
+.service-note > p:last-child {
+  max-width: 60ch;
+  margin-bottom: 0;
+}
+
+.history-intro {
+  max-width: 920px;
+  padding-top: clamp(3.2rem, 7vw, 6.2rem);
+  padding-bottom: 2rem;
+}
+
+.history-intro h1 {
+  max-width: 16ch;
+}
+
+.history-intro > p:last-child {
+  max-width: 62ch;
+  margin: 1.35rem 0 0;
+  color: #70695c;
+  font-size: 1.08rem;
+}
+
+.timeline-section {
+  padding-top: 1.5rem;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.history-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.6rem;
+}
+
+.history-section-heading .eyebrow {
+  margin-bottom: .55rem;
+}
+
+.history-section-heading > p {
+  max-width: 32ch;
+  margin: 0 0 .35rem;
+  color: #70695c;
+  font-size: .9rem;
+}
+
+/* En historia.html, el ol timeline contiene tres li con las etapas del negocio.
+   Grid les da tres columnas iguales. La lista y las tarjetas tienen position
+   para situar sus ::before: el de la lista dibuja la línea horizontal y los de
+   cada tarjeta dibujan los puntos. Estos adornos se dibujan desde el CSS. */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem;
+  margin: 0;
+  padding: 2rem 0 0;
+  list-style: none;
+}
+
+.timeline::before {
+  position: absolute;
+  top: .65rem;
+  right: 9%;
+  left: 9%;
+  height: 1px;
+  background: #ddd4c5;
+  content: "";
+}
+
+.timeline-card {
+  position: relative;
+  min-width: 0;
+  padding: 1.45rem 1.4rem 1.55rem;
+  border: 1px solid #ddd4c5;
+  background: #fffdf8;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* translateY(-3px) eleva visualmente la etapa tres píxeles al pasar el ratón,
+   sin mover las otras tarjetas. box-shadow añade profundidad; rgb(48 45 37 / 9%)
+   define el color de la sombra con un 9% de opacidad para que sea suave. */
+.timeline-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(48 45 37 / 9%);
+}
+
+/* Este es el punto de cada etapa: border-radius: 50% convierte su caja
+   cuadrada en un círculo. El borde del color del fondo separa el punto de la
+   línea y box-shadow, sin desenfoque y con expansión de 1px, dibuja el aro exterior. */
+.timeline-card::before {
+  position: absolute;
+  top: -2rem;
+  left: 1.35rem;
+  width: .88rem;
+  height: .88rem;
+  border: 4px solid #f7f3eb;
+  border-radius: 50%;
+  background: #9b4f37;
+  box-shadow: 0 0 0 1px #9b4f37;
+  content: "";
+}
+
+.timeline-card time, .timeline-period {
+  display: block;
+  margin-bottom: .65rem;
+  color: #723a2b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.timeline-card h3 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.timeline-card p {
+  margin: .75rem 0 0;
+  color: #70695c;
+  font-size: .91rem;
+}
+
+/* Después de la cronología, historia.html coloca el texto de los talleres
+   y una figure con dos fotografías antiguas. Grid reserva algo más de ancho
+   a la imagen. A 800px la foto pasa debajo del texto manteniendo el orden del HTML. */
+.history-workshops {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: 2.5rem;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid #ddd4c5;
+}
+
+.history-workshop-copy h2 {
+  max-width: 17ch;
+  margin-bottom: 1rem;
+}
+
+.history-workshop-copy > p:not(.eyebrow) {
+  max-width: 48ch;
+  color: #70695c;
+}
+
+.craft-list {
+  display: grid;
+  gap: .65rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada li de historia.html tiene el oficio como texto y una explicación en
+   un span: "Carpintería / Dar forma" y "Pulimento / Acabado y restauración".
+   Flex separa ambos extremos; align-self centra solo el span en altura.
+   En móvil los coloco uno debajo del otro para que la explicación no quede apretada. */
+.craft-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid #ddd4c5;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+}
+
+.craft-list li span {
+  align-self: center;
+  color: #70695c;
+  font: .78rem "Segoe UI", Arial, sans-serif;
+  text-align: right;
+}
+
+.history-image {
+  margin: 0;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #9b4f37;
+}
+
+/* Las dos fachadas conservan la proporcion original al variar el ancho. */
+.history-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #ddd4c5;
+}
+
+.history-image figcaption {
+  padding-top: .6rem;
+  color: #70695c;
+  font-size: .75rem;
+}
+
+.contact-page {
+  padding-top: clamp(3.2rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.contact-intro {
+  max-width: 760px;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.contact-intro h1 {
+  max-width: none;
+}
+
+.contact-intro > p:last-child {
+  max-width: 56ch;
+  margin: 1.2rem 0 0;
+  color: #70695c;
+  font-size: 1.08rem;
+}
+
+/* En contacto.html esta section tiene contact-form-heading y el form.
+   Grid deja la explicación a la izquierda y más espacio para rellenar el
+   formulario a la derecha. minmax fija 15rem como mínimo del texto introductorio;
+   la regla de 800px apila ambos bloques para que los campos sigan siendo cómodos. */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, .78fr) minmax(0, 1.22fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-top: 2rem;
+  padding-bottom: 0;
+  border-top: 1px solid #ddd4c5;
+}
+
+.contact-form-heading h2 {
+  max-width: 15ch;
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+}
+
+.contact-form-heading > p:last-child {
+  max-width: 40ch;
+  margin: .9rem 0 0;
+  color: #70695c;
+  font-size: .92rem;
+}
+
+.contact-form {
+  min-width: 0;
+}
+
+.contact-required-note {
+  margin: 0 0 1rem;
+  color: #70695c;
+  font-size: .8rem;
+}
+
+/* El formulario de contacto agrupa nombre, correo, asunto y mensaje en este div.
+   Las dos columnas iguales ponen nombre y correo en la misma fila. Asunto y
+   mensaje llevan además contact-field--wide: grid-column: 1 / -1 los extiende
+   desde la primera hasta la última línea de Grid para ocupar las dos columnas. */
+.contact-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.05rem 1rem;
+}
+
+/* Cada contact-field del HTML contiene un label y su input o textarea.
+   Grid los coloca uno debajo del otro; gap separa etiqueta y control.
+   align-content: start mantiene el grupo arriba si la fila tiene altura sobrante,
+   en lugar de repartir ese espacio entre la etiqueta y el campo. */
+.contact-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: .4rem;
+}
+
+.contact-field--wide {
+  grid-column: 1 / -1;
+}
+
+.contact-field label {
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.contact-field input, .contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #aca18e;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #302d25;
+  font: inherit;
+  padding: .72rem .8rem;
+}
+
+.contact-field input {
+  min-height: 46px;
+}
+
+/* El textarea de mensaje necesita más altura que los input de una línea.
+   resize: vertical permite ampliarlo hacia abajo para escribir un texto largo,
+   sin dejar que el usuario cambie su ancho y descoloque las columnas. */
+.contact-field textarea {
+  min-height: 148px;
+  resize: vertical;
+}
+
+.contact-submit {
+  margin-top: 1.2rem;
+}
+
+.closing-section {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.closing-section h2 {
+  max-width: 18ch;
+  margin-bottom: 1.3rem;
+}
+
+/* Los enlaces "Descubre nuestro trabajo" y los de contacto incluyen un span
+   con una flecha. inline-flex alinea texto y flecha dentro del mismo enlace.
+   El borde inferior subraya la caja completa, incluida la separación entre ambos. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #9b4f37;
+  color: #723a2b;
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: #302d25;
+}
+
+.newsletter-band {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  background: #8a5d3c;
+  color: #fff;
+}
+
+/* La franja de suscripción se repite después de main en todos los HTML.
+   Sus dos hijos son newsletter-copy y newsletter-form. Grid los pone lado a lado
+   y reserva al menos 280px para el formulario. align-items: end alinea la base
+   del formulario con la del texto; a 800px pasa debajo para no comprimir el correo. */
+.newsletter-inner {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, .8fr);
+  align-items: end;
+  gap: 2rem;
+}
+
+.newsletter-copy .eyebrow {
+  color: #f0d9c3;
+}
+
+.newsletter-copy h2 {
+  margin-bottom: .55rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.newsletter-copy > p:last-child {
+  margin: 0;
+  color: #f5e9df;
+  font-size: .9rem;
+}
+
+.newsletter-form label {
+  display: block;
+  margin-bottom: .45rem;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* El botón Suscribirme comparte button-link con el de contacto, pero está
+   dentro de una franja oscura. Este selector más concreto sustituye los colores
+   de la clase común para que se distinga en ese fondo, sin cambiar Enviar mensaje. */
+.newsletter-form .button-link {
+  border-color: #f0d9c3;
+  background: #f0d9c3;
+  color: #38261c;
+}
+
+.newsletter-form .button-link:hover {
+  border-color: #e0c3aa;
+  background: #e0c3aa;
+  color: #38261c;
+}
+
+/* En la suscripción, form-row contiene el input de correo y el botón.
+   Flex los pone en fila y flex: 1 permite que el input use el espacio libre.
+   min-width: 0 deja que el campo se reduzca sin empujar el botón fuera de la caja.
+   En móvil paso a columna para dar a ambos todo el ancho disponible. */
+.form-row {
+  display: flex;
+  gap: .55rem;
+}
+
+.form-row input {
+  min-width: 0;
+  flex: 1;
+  min-height: 46px;
+  padding: .65rem .8rem;
+  border: 1px solid #aca18e;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #302d25;
+  font: inherit;
+}
+
+.form-row input::placeholder {
+  color: #81796b;
+}
+
+.site-footer {
+  padding-top: 2rem;
+  background: #34342a;
+  color: #f7f3eb;
+}
+
+/* En el footer hay tres hijos: la presentación del negocio y dos nav con
+   listas de enlaces. Grid les asigna tres columnas; la primera es más ancha
+   porque contiene un párrafo. A 800px la presentación ocupa toda la primera
+   fila y los menús comparten la segunda; a 540px queda una sola columna. */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr .8fr;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.footer-name {
+  color: #fffdf8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+
+.footer-brand p {
+  max-width: 37ch;
+  margin: .8rem 0 0;
+  color: #d0cbbc;
+  font-size: .88rem;
+}
+
+.footer-grid h2 {
+  margin: 0 0 .85rem;
+  color: #e3c5a8;
+  font: 700 .68rem "Segoe UI", Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.footer-list {
+  display: grid;
+  gap: .48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-list a {
+  color: #eee8dc;
+  font-size: .84rem;
+  text-decoration-color: transparent;
+  text-underline-offset: .2rem;
+}
+
+.footer-list a:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
+/* Este último div del footer contiene dos párrafos: el nombre con copyright
+   y la frase final. Flex los separa hacia los extremos en escritorio.
+   En móvil cambio a columna para que no compitan por el ancho de una sola fila. */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-top: 1px solid #625d50;
+  color: #d0cbbc;
+  font-size: .78rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* Estas reglas solo se aplican cuando la ventana mide 800px o menos.
+   Como aparecen después de las generales, sustituyen las propiedades indicadas
+   sin repetir todos los estilos. Apilo hero, los servicios, los talleres,
+   contacto y la suscripción; las dos tarjetas de inicio aún comparten fila. */
+@media (max-width: 800px) {
+  .container {
+    width: calc(100% - 2rem);
+    max-width: 1160px;
+  }
+
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .main-nav ul {
+    gap: .7rem 1rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  h1 {
+    max-width: 10ch;
+    min-width: 0;
+  }
+
+  /* En la foto de la fachada, min(78vw, 440px) escoge el menor valor:
+     el 78% del ancho de la ventana o 440px. Así la foto acompaña al ancho del móvil
+     sin crecer por encima de ese límite. Aplico lo mismo a las fotos de servicios. */
+  .hero-image img {
+    height: min(78vw, 440px);
+  }
+
+  .service-feature {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .service-intro--decoracion h1 {
+    max-width: 15ch;
+  }
+
+  .service-image img {
+    height: min(78vw, 440px);
+  }
+
+  .service-copy {
+    max-width: 60ch;
+  }
+
+  .history-workshops {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 1.7rem;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .85rem;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .work-image-link img {
+    height: min(44vw, 310px);
+  }
+
+  .newsletter-inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* El primer hijo del footer ocupa de la primera a la última línea de Grid
+     con 1 / -1. Así su descripción queda encima de los dos menús en esta anchura. */
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* A 540px o menos se aplican tanto las reglas anteriores como estas.
+   Las tarjetas de inicio y los campos de contacto pasan a una columna;
+   la cronología se vuelve vertical y el pie también se apila. Cada cambio
+   respeta el orden de los elementos que ya está escrito en el HTML. */
+@media (max-width: 540px) {
+  .brand-subtitle {
+    letter-spacing: .1em;
+  }
+
+  .main-nav ul {
+    gap: .55rem .85rem;
+  }
+
+  .main-nav a {
+    font-size: .83rem;
+  }
+
+  .hero {
+    padding-top: 2.8rem;
+    padding-bottom: 3.3rem;
+  }
+
+  h1 {
+    max-width: 12ch;
+    font-size: clamp(2.2rem, 10vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 1.7rem;
+  }
+
+  .work-image-link img {
+    height: min(76vw, 360px);
+  }
+
+  .work-card-copy {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .25rem;
+  }
+
+  /* Al poner el texto de las tarjetas en columna, flex: none anula la base
+     de 10rem: ahora esa base afectaría a la altura y dejaría un hueco innecesario. */
+  .work-card-copy > p:last-child {
+    flex: none;
+  }
+
+  .form-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .history-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-fields {
+    grid-template-columns: 1fr;
+  }
+
+  /* Con una sola columna ya no hace falta extender asunto y mensaje entre
+     líneas concretas. auto devuelve su colocación al flujo normal de Grid. */
+  .contact-field--wide {
+    grid-column: auto;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+    padding: 0 0 0 1.4rem;
+  }
+
+  /* Convierto la línea de la cronología en una barra vertical de 1px.
+     top y bottom definen su recorrido; height: auto sustituye la altura de 1px
+     que tenía en escritorio. La regla de los puntos los recoloca a su izquierda. */
+  .timeline::before {
+    top: .45rem;
+    bottom: .5rem;
+    left: .35rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .timeline-card {
+    padding: 1.1rem 1.15rem 1.2rem;
+  }
+
+  .timeline-card::before {
+    top: 1.3rem;
+    left: -1.53rem;
+    width: .72rem;
+    height: .72rem;
+  }
+
+  .timeline-card time, .timeline-period {
+    font-size: 1.18rem;
+  }
+
+  .timeline-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .history-workshops {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .craft-list li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .2rem;
+  }
+
+  .craft-list li span {
+    align-self: flex-start;
+    text-align: left;
+  }
+
+}
+
+/* Esta consulta comprueba la preferencia de reducir movimiento del sistema.
+   Selecciono los elementos y sus pseudoelementos para quitar el scroll suave
+   y acortar las transiciones. !important hace prevalecer esta preferencia
+   sobre las duraciones de los botones, las fotos y las tarjetas anteriores. */
+@media (prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+}
+.analysis-page {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.analysis-page h1 {
+  max-width: 15ch;
+}
+
+.analysis-page code {
+  overflow-wrap: anywhere;
+}
+
+.analysis-intro {
+  max-width: 940px;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.analysis-lede {
+  max-width: 68ch;
+  margin: 1.4rem 0 0;
+  color: #70695c;
+  font-size: 1.08rem;
+}
+
+.analysis-scope {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.3rem;
+  margin-top: 2rem;
+  padding: 1.2rem 1.4rem;
+  border-left: 3px solid #9b4f37;
+  background: #fffdf8;
+}
+
+.analysis-scope-number {
+  color: #723a2b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.analysis-scope p {
+  margin: 0;
+  color: #70695c;
+  font-size: .9rem;
+}
+
+.analysis-scope a, .analysis-content a {
+  color: #723a2b;
+  text-underline-offset: .18rem;
+}
+
+.analysis-findings, .analysis-decisions, .analysis-resources, .analysis-notes {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  border-top: 1px solid #ddd4c5;
+}
+
+.analysis-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.2rem;
+}
+
+.analysis-section-heading .eyebrow {
+  margin-bottom: .55rem;
+}
+
+.analysis-section-heading > p {
+  max-width: 38ch;
+  margin: 0 0 .35rem;
+  color: #70695c;
+  font-size: .9rem;
+}
+
+.finding-list {
+  display: grid;
+  gap: .8rem;
+}
+
+/* En analisis.html cada article finding contiene finding-index y finding-content.
+   Grid reserva 7.3rem al número y deja el resto para la explicación. minmax(0, 1fr)
+   y min-width: 0 permiten ajustar el contenido sin que un nombre de archivo largo
+   obligue a ensanchar toda la tarjeta. */
+.finding {
+  display: grid;
+  grid-template-columns: 7.3rem minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  border: 1px solid #ddd4c5;
+  background: #fffdf8;
+}
+
+.finding-index {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.finding-number {
+  color: #723a2b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.finding-status {
+  color: #62654b;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.finding-content {
+  min-width: 0;
+}
+
+.finding-content h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+
+.finding-content > p {
+  max-width: 76ch;
+  margin: .8rem 0 1.3rem;
+  color: #70695c;
+}
+
+/* El dl de cada hallazgo agrupa evidencia, efecto, solución y motivo en cuatro
+   div. Grid los distribuye en dos columnas. El selector > div de la regla
+   siguiente afecta a esos grupos directos, sin seleccionar otros div anidados. */
+.finding-chain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .9rem 1.3rem;
+  margin: 0;
+}
+
+.finding-chain > div {
+  min-width: 0;
+  padding-top: .65rem;
+  border-top: 1px solid #ddd4c5;
+}
+
+.finding-chain dt {
+  margin-bottom: .28rem;
+  color: #723a2b;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.finding-chain dd {
+  margin: 0;
+  color: #70695c;
+  font-size: .86rem;
+}
+
+.finding-chain a {
+  color: #723a2b;
+  text-underline-offset: .18rem;
+}
+
+.decision-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.decision-card {
+  position: relative;
+  min-width: 0;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid #ddd4c5;
+  background: #fffdf8;
+}
+
+.decision-mark {
+  display: block;
+  margin-bottom: .7rem;
+  color: #723a2b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+}
+
+.decision-card h3 {
+  margin: 0 0 .65rem;
+  font-size: 1.35rem;
+}
+
+.decision-card p {
+  margin: .55rem 0 0;
+  color: #70695c;
+  font-size: .88rem;
+}
+
+.decision-card strong {
+  color: #302d25;
+}
+
+.decision-footnote {
+  max-width: 80ch;
+  margin: 1.2rem 0 0;
+  color: #70695c;
+  font-size: .88rem;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resource-card {
+  min-width: 0;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid #ddd4c5;
+  background: #fffdf8;
+}
+
+.resource-card h3 {
+  margin: 0 0 .85rem;
+  font-size: 1.15rem;
+}
+
+.resource-card dl {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+}
+
+.resource-card dl > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .75fr) minmax(0, 1.25fr);
+  gap: .6rem;
+}
+
+.resource-card dt {
+  color: #70695c;
+  font-size: .75rem;
+}
+
+.resource-card dd {
+  min-width: 0;
+  margin: 0;
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+
+.resource-note {
+  max-width: 80ch;
+  margin: 1.2rem 0 0;
+  color: #70695c;
+  font-size: .86rem;
+}
+
+.analysis-note-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .9rem;
+}
+
+.analysis-note {
+  min-width: 0;
+  padding: 1.3rem 1.45rem;
+  border-left: 2px solid #62654b;
+  background: #fffdf8;
+}
+
+.analysis-note--deferred {
+  border-color: #9b4f37;
+}
+
+.analysis-note--ai {
+  grid-column: 1 / -1;
+  border-color: #ddd4c5;
+}
+
+.analysis-note h3 {
+  margin: 0 0 .6rem;
+  font-size: 1.2rem;
+}
+
+.analysis-note p {
+  margin: .45rem 0 0;
+  color: #70695c;
+  font-size: .86rem;
+}
+
+.analysis-note a {
+  color: #723a2b;
+  text-underline-offset: .18rem;
+}
+
+.analysis-pages {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid #ddd4c5;
+}
+
+.analysis-pages h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+/* Esta lista de analisis.html enlaza las cinco páginas de contenido.
+   Las cinco columnas iguales permiten ver un enlace por columna en escritorio;
+   las últimas consultas de tamaño las reducen a tres y después a dos. */
+.analysis-page-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: .55rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.analysis-page-links a {
+  display: block;
+  height: 100%;
+  padding: .75rem;
+  border: 1px solid #ddd4c5;
+  background: #fffdf8;
+  color: #723a2b;
+  font-size: .78rem;
+  text-decoration: none;
+  text-underline-offset: .2rem;
+}
+
+.analysis-page-links a:hover {
+  border-color: #9b4f37;
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .analysis-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .85rem;
+  }
+
+  .finding {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .decision-grid, .resource-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .analysis-page-links {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 540px) {
+  .analysis-page {
+    padding-top: 2.8rem;
+    padding-bottom: 3rem;
+  }
+
+  .analysis-page h1 {
+    max-width: 12ch;
+  }
+
+  .analysis-lede {
+    font-size: .98rem;
+  }
+
+  .analysis-scope {
+    grid-template-columns: 1fr;
+    gap: .65rem;
+    padding: 1rem;
+  }
+
+  .analysis-scope-number {
+    font-size: 2rem;
+  }
+
+  .finding {
+    grid-template-columns: 1fr;
+    gap: .75rem;
+    padding: 1.1rem;
+  }
+
+  .finding-index {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .finding-number {
+    font-size: 1.9rem;
+  }
+
+  .finding-chain, .decision-grid, .resource-grid, .analysis-note-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-note--ai {
+    grid-column: auto;
+  }
+
+  .resource-card dl > div {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+
+  .analysis-page-links {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}

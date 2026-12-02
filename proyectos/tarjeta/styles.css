@@ -1,0 +1,176 @@
+
+/* root como buena práctica para los colores, también se podría definir
+para los tamaños de padding  */
+
+:root {
+    --main-title: #1E3A5F;
+    --secondary-title: #64748B;
+    --main-text: #334155;
+    --secondary-text: #64748B;
+    --accent-blue: #2563EB;
+    --background-grey: #e6e6e6;
+    --border-grey: #CBD5E1;
+    --card-background: #f8fafc;
+}
+
+/* Reset universal */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Importante que el body utilice todo el alto del viewport */
+body {
+    min-height: 100dvh;
+    font-family: sans-serif;
+    background: var(--background-grey);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    color: var(--main-title);
+}
+
+h2 {
+    color: var(--secondary-title);
+    font-weight: 300;
+}
+
+p {
+    color: var(--main-text);
+}
+
+li {
+    color: var(--secondary-text);
+}
+
+/* Flex para la tarjeta para poder aprovechar gap para separar cada parte */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+
+    width: 360px;
+    padding: 28px;
+    border-radius: 12px;
+    border: 2px solid black;
+    background: var(--card-background);
+    box-shadow: 5px -1px 10px black;
+}
+
+/* Combinación de div con su imagen para poder hacerla redondeada */
+.tarjeta-header {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tarjeta-header-img {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    border: 2px solid black;
+}
+
+.tarjeta-header-img img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    
+}
+
+.tarjeta-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+
+.datos {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+}
+
+.datos li {
+    border-radius: 8px;
+    border: 1px solid var(--border-grey);
+    padding: 8px 12px;
+    transition: transform 0.3s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.datos li:hover {
+    transform: translateY(-5px) scale(1.05);
+    background-color: var(--accent-blue);
+    box-shadow: 1px -3px 10px rgba(0,0,0,0.15);
+    color: white;
+}
+
+.tarjeta-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.boton {
+    position: relative; /*Para que el elemento hijo con ::before se posicione respecto de él*/
+    width: 100%;
+    text-align: center;
+    display: inline-block; /*Para poder tratar la altura y ancho del elemento inline que es el enlace*/
+    padding: 8px 12px;
+    text-decoration: none;
+    color: var(--main-text);
+    isolation: isolate; /*Para crear un stacking context propio, combinado con z-index: -1*/
+    transition: color 0.3s ease;
+}
+
+
+.boton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    background: var(--accent-blue);
+    z-index: -1; /*Para colocarlo detrás del enlace*/
+
+    transform: scaleX(0);
+    transform-origin: center; /*Modifica el origen desde el que comienza scaleX*/
+
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); /*permite crear una curva propia de bezier de la animación*/
+}
+
+.boton:hover::before {
+    transform: scaleX(1);
+}
+
+.boton:hover {
+    color: white;
+}
+
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta {
+    animation: aparecer 0.6s ease-out;
+}

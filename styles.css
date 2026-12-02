@@ -1,0 +1,280 @@
+/* :root selecciona el elemento html, desde el que se heredan las variables.
+   Defino una vez Carbon Black, Cream y Signal Blue y los recupero con var().
+   Así un ajuste del tema se propaga a ambos HTML y a los componentes. */
+:root {
+  --carbon: #101010;
+  --cream: #f4f1e8;
+  --signal: #0047ff;
+  /* El nombre y los titulares usan Space Grotesk, el texto usa Geist y los
+     datos técnicos IBM Plex Mono. Si una fuente web tarda o falla, el navegador
+     usa la siguiente familia disponible de la lista. */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Estas propiedades son las que Bootstrap consulta para el fondo, el color,
+     la fuente y el ritmo del texto de body. Sobrescribo sus valores desde esta
+     hoja para cambiar el tema sin editar el archivo del framework. */
+  --bs-body-bg: var(--carbon);
+  --bs-body-color: var(--cream);
+  --bs-body-font-family: var(--font-text);
+  --bs-body-font-size: 1.125rem;
+  --bs-body-line-height: 1.55;
+  /* --ink y --surface representan el texto y su fondo en cada sección.
+     color-mix() crea un borde con un 24 % de texto y un tono secundario con
+     un 74 %. El resto de cada mezcla lo pone el fondo de la zona. */
+  --ink: var(--cream);
+  --surface: var(--carbon);
+  --line: color-mix(in srgb, var(--ink) 24%, var(--surface));
+  --muted: color-mix(in srgb, var(--ink) 74%, var(--surface));
+  /* clamp(mínimo, preferido, máximo) deja crecer el espacio con el viewport
+     mediante vw y limita el resultado en rem. Uso más relleno entre secciones
+     que dentro de los paneles para distinguir separación de agrupación. */
+  --section-space: clamp(3rem, 7vw, 6.5rem);
+  --panel-space: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+body { font-weight: 400; }
+/* Dejo un margen antes de cada sección cuando se abre un enlace con #.
+   El navegador puede llevar al inicio de la sección sin pegar el título
+   al borde superior de la ventana. */
+main section { scroll-margin-block-start: 1rem; }
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { color: inherit; }
+/* El contorno de :focus-visible indica qué enlace o tabla tiene el foco,
+   por ejemplo al navegar con Tab. currentColor toma el color de texto del
+   elemento y outline-offset separa el contorno sin cambiar el tamaño de la caja. */
+a:focus-visible, .btn.accion:focus-visible, .table-responsive:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Los tres niveles de títulos crecen con el ancho de pantalla, pero tienen
+   topes distintos. Con una base de 16 px, h1 pasa de 48 a un máximo de 96 px.
+   letter-spacing negativo acerca las letras en tamaños grandes. Para texto
+   corrido, 64ch limita el ancho de línea según la métrica de la propia fuente. */
+h1, h2, h3, .marca { font-family: var(--font-display); font-weight: 600; }
+h1, h2, h3 { line-height: 1.04; }
+h1 { font-size: clamp(3rem, 8.5vw, 6rem); letter-spacing: -.05em; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -.04em; }
+h3 { font-size: clamp(1.35rem, 3vw, 1.75rem); letter-spacing: -.02em; }
+p { max-width: 64ch; }
+code, .etiqueta, .areas dd { font-family: var(--font-mono); }
+code { color: inherit; }
+.etiqueta { font-size: .75rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+.texto-signal { color: var(--signal); }
+.salto, .salto:hover { color: var(--carbon); }
+.salto { position: absolute; z-index: 5; padding: .5rem 1rem; background: var(--cream); }
+
+/* min-height da espacio a la navegación cuando cabe en una fila y permite
+   que la cabecera crezca si el menú baja. Los enlaces tienen al menos 44 px
+   de altura y recuperan un subrayado al pasar el puntero. */
+.cabecera { min-height: 4.5rem; border-block-end: 1px solid var(--line); }
+.cabecera a, .pie a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-size: .9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.cabecera a:hover, .pie a:hover { text-decoration: underline; }
+.cabecera .marca { font-size: 1.25rem; font-weight: 700; gap: 0; letter-spacing: -.03em; }
+.marca span { color: var(--signal); }
+
+.portada { padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+.portada-etiqueta { color: var(--muted); }
+/* El cuadrado de color pertenece a la etiqueta como adorno. Lo creo con
+   ::before para mantener el texto independiente del detalle gráfico. */
+.portada-etiqueta::before {
+  content: "";
+  display: inline-block;
+  inline-size: .6rem;
+  block-size: .6rem;
+  margin-inline-end: .7rem;
+  background: var(--signal);
+}
+.entradilla { max-width: 47ch; color: var(--muted); }
+
+/* Animate.css lee --animate-duration y mantiene el estado inicial de cada
+   pieza durante su espera. Mi @keyframes cambia opacidad y posición con
+   transform, que desplaza el dibujo sin mover su caja ni el resto del flujo.
+   Los cuatro inicios quedan a 0, 220, 440 y 660 ms. La foto recorre un poco más. */
+.portada-entrada {
+  --animate-duration: 1.1s;
+  animation-name: montar-portada;
+  animation-timing-function: cubic-bezier(.22, .6, .36, 1);
+}
+.portada-texto { animation-delay: 220ms; }
+.portada-acciones { animation-delay: 440ms; }
+.portada-retrato { --recorrido-portada: 1.5rem; animation-delay: 660ms; }
+/* Si Tab entra en los botones mientras todavía están animándose, muestro
+   el grupo en su posición final. Aquí !important hace que la opacidad y
+   posición del foco se impongan a los fotogramas de la animación. Al salir
+   del grupo la animación conserva el tiempo transcurrido. */
+.portada-entrada:focus-within { opacity: 1 !important; transform: none !important; }
+
+@keyframes montar-portada {
+  from { opacity: 0; transform: translateY(var(--recorrido-portada, .9rem)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* El HTML reserva la proporción de la foto. En móvil, min() limita su ancho
+   a 13,5rem o a lo que quepa en la columna, y height:auto mantiene la
+   proporción. grayscale() aplica el blanco y negro desde el CSS. */
+.retrato {
+  display: block;
+  width: min(100%, 13.5rem);
+  height: auto;
+  border-radius: .25rem;
+  filter: grayscale(1);
+}
+
+/* .btn aporta el comportamiento visual de Bootstrap y .accion define sus
+   variables CSS para el estado normal, hover y activo. Mantengo el azul y
+   cambio borde o subrayado al interactuar. Cada enlace es inline-flex para
+   alinear el icono con el texto, con 48 px de altura mínima para pulsarlo. */
+.btn.accion {
+  --bs-btn-color: var(--cream);
+  --bs-btn-bg: var(--signal);
+  --bs-btn-border-color: var(--signal);
+  --bs-btn-hover-color: var(--cream);
+  --bs-btn-hover-bg: var(--signal);
+  --bs-btn-hover-border-color: var(--cream);
+  --bs-btn-active-color: var(--cream);
+  --bs-btn-active-bg: var(--signal);
+  --bs-btn-active-border-color: var(--cream);
+  --bs-btn-border-radius: .25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 48px;
+  padding: .65rem .95rem;
+  font-size: .9375rem;
+  font-weight: 500;
+}
+.accion:hover { text-decoration: underline; }
+/* La acción secundaria conserva el tamaño y el espaciado. Un fondo
+   transparente y el borde fino dejan que el botón azul destaque primero. */
+.btn.accion-secundaria {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--signal);
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: var(--signal);
+}
+
+/* En los paneles crema invierto el texto y el fondo. Vuelvo a calcular sus
+   mezclas dentro de este selector para que los hijos hereden bordes y tonos
+   secundarios adecuados a la superficie clara. */
+.superficie-crema {
+  --ink: var(--carbon);
+  --surface: var(--cream);
+  --line: color-mix(in srgb, var(--ink) 24%, var(--surface));
+  --muted: color-mix(in srgb, var(--ink) 74%, var(--surface));
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: .375rem;
+}
+.interior { padding: var(--panel-space); }
+.bloque { padding-block: var(--section-space); }
+.superficie-crema h2 { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+
+/* Cada fila coloca el bloque de información a la izquierda y la flecha
+   a la derecha con Flexbox. Aplico el borde superior a cada fila para
+   dibujar un solo separador entre ellas. El borde de la lista cierra la última. */
+.lista-proyectos { border-block-end: 1px solid var(--line); }
+.fila-proyecto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+  border-block-start: 1px solid var(--line);
+  text-decoration: none;
+}
+.fila-proyecto h3 { margin-bottom: .35rem; }
+.fila-proyecto .etiqueta { color: var(--muted); }
+.fila-proyecto .resumen { margin-bottom: 0; color: var(--muted); font-size: .9375rem; }
+.fila-proyecto .bi { color: var(--signal); font-size: 1.35rem; }
+/* Limito estos estados a filas que sean enlaces. El subrayado muestra
+   dónde se puede pulsar y el contorno azul aparece por dentro de la fila
+   con outline-offset negativo para que se vea dentro del panel. */
+a.fila-proyecto:hover h3 { text-decoration: underline; text-underline-offset: .22em; }
+a.fila-proyecto:focus-visible { outline-color: var(--signal); outline-offset: -2px; }
+
+/* Cada área de habilidades agrupa un dt y un dd. Grid los coloca uno debajo
+   del otro por defecto. El primer valor de gap separa filas y el segundo
+   separa las columnas cuando se activan en tableta. */
+.area {
+  display: grid;
+  gap: .25rem 1rem;
+  padding-block: .85rem;
+  border-block-start: 1px solid var(--line);
+}
+.area dt { font-weight: 500; }
+.area dd { margin: 0; color: var(--muted); font-size: .875rem; }
+.pie { border-block-start: 1px solid var(--line); padding-block: .75rem; }
+
+/* diseno.html comparte esta hoja con el portfolio. El selector .documento
+   acota los ajustes de bloques y tablas a esa página para reutilizar la
+   paleta y la escala tipográfica del sitio. */
+.documento .bloque { border-block-start: 1px solid var(--line); }
+.boceto { height: 100%; padding: 1rem; border: 1px solid var(--line); }
+/* Los rectángulos del boceto resumen la posición de cada bloque. En la
+   versión ancha, 7fr y 5fr reproducen la proporción de la portada. Los
+   demás bloques usan grid-column:span 2 para ocupar toda la miniatura. */
+.boceto-mapa { display: grid; gap: .3rem; padding: .45rem; border: 1px solid var(--line); }
+.boceto-mapa > span { min-height: .65rem; background: var(--line); }
+.boceto-mapa .boceto-portada { min-height: 1.65rem; background: var(--carbon); }
+.boceto-mapa .boceto-proyectos { min-height: 1.25rem; display: grid; gap: .2rem; padding: .2rem; border: 1px solid var(--line); background: var(--surface); }
+.boceto-proyectos i { border-block-end: 1px solid var(--line); }
+.boceto-mapa .boceto-retrato { background: var(--muted); }
+.boceto-mapa-ancho { grid-template-columns: 7fr 5fr; }
+.boceto-mapa-ancho > span:not(.boceto-portada, .boceto-retrato) { grid-column: span 2; }
+.boceto li { border-block-start: 1px solid var(--line); padding-block: .4rem; }
+.muestra { display: inline-block; width: .9rem; height: .9rem; border: 1px solid var(--line); vertical-align: -.1em; }
+.muestra-carbon { background: var(--carbon); }
+.muestra-cream { background: var(--cream); }
+.muestra-signal { background: var(--signal); }
+/* Cambio las variables de la tabla de Bootstrap para que adopte el texto
+   y el borde del panel crema. El contenedor table-responsive del HTML se
+   encarga del desplazamiento horizontal si la tabla supera su ancho. */
+.documento .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+  --bs-table-border-color: var(--line);
+}
+.documento .table th { font-weight: 500; }
+.documento .referencia { border-block-start: 1px solid var(--line); padding-top: 1rem; }
+
+/* La base está pensada para móvil. Desde 768 px, los mismos md de Bootstrap,
+   Habilidades reparte cada pareja en dos columnas. minmax(0, ...) deja que
+   cada una pueda encogerse. El retrato crece hasta 22rem y se alinea al final
+   de la columna con margen automático al inicio. */
+@media (min-width: 768px) {
+  .area { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+  .retrato { width: min(100%, 22rem); margin-inline-start: auto; }
+}
+
+/* motion.js añade project-rise como valor de data-aos. La fila espera con
+   opacidad cero y un desplazamiento corto. Solo activo la transición
+   cuando AOS le pone aos-animate. Así el efecto se produce al mostrar la
+   fila y no se reproduce al preparar la página. */
+[data-aos="project-rise"] {
+  opacity: 0;
+  transform: translateY(1.125rem);
+  transition-property: none;
+}
+[data-aos="project-rise"].aos-animate { opacity: 1; transform: none; transition-property: opacity, transform; }
+
+/* :focus-within detecta el foco en un enlace dentro del bloque y lo revela
+   de inmediato. Si el usuario pide movimiento reducido, la media query
+   anula la animación y deja la opacidad y posición en su estado visible. */
+[data-aos]:focus-within { opacity: 1; transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .animate__animated, [data-aos] { animation: none !important; transition: none !important; }
+  [data-aos] { opacity: 1 !important; transform: none !important; }
+}
+

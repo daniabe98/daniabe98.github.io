@@ -1,0 +1,122 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <!-- Aquí defino la codificación para tildes y ñ, la adaptación al ancho de pantalla y la descripción de la página. -->
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Mobiliario a medida, decoración y piezas con historia en La Buhardilla Mobiliario.">
+  <title>La Buhardilla Mobiliario | Diseño a medida y decoración</title>
+
+  <link rel="icon" href="img/logolabuhardillasuperior2.png" sizes="any">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Este enlace apunta al id contenido de main. El CSS lo muestra al recibir el foco para saltar el menú con el teclado. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-region="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+
+        <span class="brand-mark">B</span>
+        <span class="brand-copy"><span class="brand-name">La Buhardilla</span><span class="brand-subtitle">Mobiliario · restauración · diseño</span></span>
+      </a>
+
+      <nav class="main-nav">
+
+        <ul>
+          <li><!-- La clase pagina-actual permite resaltar el enlace de la página abierta. --><a href="index.html" class="pagina-actual">Inicio</a></li>
+          <li><a href="armarios.html">Armarios a medida</a></li>
+          <li><a href="decoracion.html">Decoración</a></li>
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero container" data-region="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Piezas hechas para quedarse</p>
+
+        <h1 id="hero-title">Muebles con historia, hogares con alma.</h1>
+        <p class="hero-description">Diseñamos y transformamos muebles a medida con cuidado artesanal, materiales nobles y respeto por lo que merece una segunda vida.</p>
+        <a class="text-link" href="armarios.html">Descubre nuestro trabajo <span>→</span></a>
+      </div>
+
+      <figure class="hero-image">
+
+          <img src="img/fachadaloherma2.webp" alt="Fachada de LOHERMA Restauraciones con el rótulo de La Buhardilla" width="632" height="570">
+        <figcaption>La fachada de LOHERMA Restauraciones.</figcaption>
+      </figure>
+    </section>
+
+    <section class="work-section" data-region="featured-work">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Oficio y detalle</p>
+
+            <h2 id="work-title">Un trabajo hecho para tu espacio</h2>
+          </div>
+          <p class="section-intro">Diseño a medida, restauración y piezas elegidas con intención.</p>
+        </div>
+        <div class="work-grid">
+
+          <article class="work-card">
+            <a class="work-image-link" href="armarios.html">
+
+              <!-- width y height reservan espacio; loading="lazy" retrasa la carga de esta foto hasta que se acerca a la pantalla. -->
+              <img src="img/mueble_a_medida_01.webp" alt="Mueble hecho a medida para un hogar" width="800" height="600" loading="lazy">
+            </a>
+            <div class="work-card-copy"><h3><a href="armarios.html">Armarios a medida</a></h3><p>Diseñados alrededor de tu hogar</p></div>
+          </article>
+
+          <article class="work-card">
+            <a class="work-image-link" href="decoracion.html">
+
+              <img src="img/restbutaca1.webp" alt="Butaca restaurada en el taller" width="900" height="620" loading="lazy">
+            </a>
+            <div class="work-card-copy"><h3><a href="decoracion.html">Restauración y decoración</a></h3><p>Objetos con una nueva historia</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div class="newsletter-copy"><p class="eyebrow">Novedades del taller</p><h2 id="newsletter-title">Recibe noticias y promociones</h2><p>Novedades y promociones de La Buhardilla, directamente en tu correo.</p></div>
+
+      <!-- Los formularios solo tienen la parte HTML, sin un servicio de envío conectado. El navegador comprueba los campos required y el formato de los campos email antes de intentar enviarlos. -->
+      <form class="newsletter-form">
+
+        <!-- Relaciono cada label con su campo haciendo coincidir for e id. Pulsar la etiqueta también selecciona el campo. -->
+        <label for="newsletter-email">Correo electrónico</label>
+        <div class="form-row"><input id="newsletter-email" type="email" placeholder="tu@email.com" required><button class="button-link" type="submit">Suscribirme</button></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" data-region="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="footer-name" href="index.html">La Buhardilla Mobiliario</a><p>Mobiliario a medida, decoración y piezas con historia.</p></div>
+
+      <nav><h2>Explora</h2><ul class="footer-list"><li><a href="index.html">Inicio</a></li><li><a href="armarios.html">Armarios</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+
+      <nav><h2>Lo que hacemos</h2><ul class="footer-list"><li><a href="armarios.html">Armarios a medida</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia del negocio</a></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© La Buhardilla Mobiliario</p><p>Mobiliario, decoración y oficio desde 1996.</p></div>
+  </footer>
+</body>
+</html>

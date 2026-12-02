@@ -1,0 +1,129 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <!-- Aquí defino la codificación para tildes y ñ, la adaptación al ancho de pantalla y la descripción de la página. -->
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="La historia de La Buhardilla Mobiliario, desde los primeros trabajos de restauración hasta la apertura de su exposición.">
+  <title>Historia | La Buhardilla Mobiliario</title>
+
+  <link rel="icon" href="img/logolabuhardillasuperior2.png" sizes="any">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Este enlace apunta al id contenido de main. El CSS lo muestra al recibir el foco para saltar el menú con el teclado. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-region="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+
+        <span class="brand-mark">B</span>
+        <span class="brand-copy"><span class="brand-name">La Buhardilla</span><span class="brand-subtitle">Mobiliario · restauración · diseño</span></span>
+      </a>
+
+      <nav class="main-nav">
+
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="armarios.html">Armarios a medida</a></li>
+          <li><a href="decoracion.html">Decoración</a></li>
+          <li><!-- La clase pagina-actual permite resaltar el enlace de la página abierta. --><a href="historia.html" class="pagina-actual">Historia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="history-intro container" data-region="history-intro">
+      <p class="eyebrow">Un oficio que evoluciona · desde 1996</p>
+
+      <h1 id="history-title">Del taller a La Buhardilla</h1>
+      <p>La historia une dos nombres y una misma manera de trabajar el mueble: primero, la restauración; después, una exposición pensada para compartir esa pasión con más hogares.</p>
+    </section>
+
+    <section class="timeline-section history-timeline container" data-region="history-timeline">
+      <div class="history-section-heading">
+        <div><p class="eyebrow">Tres momentos</p><h2 id="timeline-title">El camino hasta hoy</h2></div>
+        <p>Una cronología breve de los hitos que recoge la web original.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-card">
+
+          <!-- datetime guarda la fecha en un formato que puede interpretar el navegador aunque el texto visible se escriba de otra manera. -->
+          <time datetime="1996-10-17">17 octubre · 1996</time>
+          <h3>Nace LOHERMA</h3>
+          <p>Tres jóvenes con experiencia en lacado y restauración del mueble ponen en marcha LOHERMA, un proyecto nacido de su oficio.</p>
+        </li>
+        <li class="timeline-card">
+
+          <time datetime="2000-12-17">17 diciembre · 2000</time>
+          <h3>Abre la exposición</h3>
+          <p>La Buhardilla Mobiliario inaugura su primera exposición, de unos 120 m², y comienza una nueva etapa de cara al público.</p>
+        </li>
+        <li class="timeline-card">
+          <span class="timeline-period">Con el paso de los años</span>
+          <h3>Un espacio que crece</h3>
+          <p>Según la web original, la exposición llegó a ocupar casi 500 m².</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="history-workshops container" data-region="history-workshops">
+      <div class="history-workshop-copy">
+        <p class="eyebrow">El oficio sigue presente</p>
+
+        <h2 id="workshops-title">Dar forma, restaurar, terminar</h2>
+        <p>La historia también habla de dos talleres propios: en carpintería se daba forma a cada mueble y en pulimento se aplicaban los acabados y se realizaban restauraciones.</p>
+
+        <ul class="craft-list">
+          <li>Carpintería <span>Dar forma</span></li>
+          <li>Pulimento <span>Acabado y restauración</span></li>
+        </ul>
+      </div>
+
+      <figure class="history-image">
+
+        <!-- width y height reservan espacio; loading="lazy" retrasa la carga de esta foto hasta que se acerca a la pantalla. -->
+        <img src="img/historia3.webp" alt="Dos fotografías antiguas: la fachada de LOHERMA con un camión y una furgoneta delante, y la fachada de La Buhardilla Mobiliario" width="700" height="333" loading="lazy">
+        <figcaption>Dos etapas unidas por el trabajo con el mueble.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div class="newsletter-copy"><p class="eyebrow">Novedades del taller</p><h2 id="newsletter-title">Recibe noticias y promociones</h2><p>Novedades y promociones de La Buhardilla, directamente en tu correo.</p></div>
+
+      <!-- Los formularios solo tienen la parte HTML, sin un servicio de envío conectado. El navegador comprueba los campos required y el formato de los campos email antes de intentar enviarlos. -->
+      <form class="newsletter-form">
+
+        <!-- Relaciono cada label con su campo haciendo coincidir for e id. Pulsar la etiqueta también selecciona el campo. -->
+        <label for="newsletter-email">Correo electrónico</label>
+        <div class="form-row"><input id="newsletter-email" type="email" placeholder="tu@email.com" required><button class="button-link" type="submit">Suscribirme</button></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" data-region="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="footer-name" href="index.html">La Buhardilla Mobiliario</a><p>Mobiliario a medida, decoración y piezas con historia.</p></div>
+
+      <nav><h2>Explora</h2><ul class="footer-list"><li><a href="index.html">Inicio</a></li><li><a href="armarios.html">Armarios</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html" class="pagina-actual">Historia</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+
+      <nav><h2>Lo que hacemos</h2><ul class="footer-list"><li><a href="armarios.html">Armarios a medida</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia del negocio</a></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© La Buhardilla Mobiliario</p><p>Mobiliario, decoración y oficio desde 1996.</p></div>
+  </footer>
+</body>
+</html>

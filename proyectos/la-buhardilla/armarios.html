@@ -1,0 +1,110 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <!-- Aquí defino la codificación para tildes y ñ, la adaptación al ancho de pantalla y la descripción de la página. -->
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Armarios a medida para aprovechar el espacio y acompañar cada hogar.">
+  <title>Armarios a medida | La Buhardilla Mobiliario</title>
+
+  <link rel="icon" href="img/logolabuhardillasuperior2.png" sizes="any">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Este enlace apunta al id contenido de main. El CSS lo muestra al recibir el foco para saltar el menú con el teclado. -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-region="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+
+        <span class="brand-mark">B</span>
+        <span class="brand-copy"><span class="brand-name">La Buhardilla</span><span class="brand-subtitle">Mobiliario · restauración · diseño</span></span>
+      </a>
+
+      <nav class="main-nav">
+
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><!-- La clase pagina-actual permite resaltar el enlace de la página abierta. --><a href="armarios.html" class="pagina-actual">Armarios a medida</a></li>
+          <li><a href="decoracion.html">Decoración</a></li>
+          <li><a href="historia.html">Historia</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="service-page container">
+
+    <section class="service-intro">
+      <p class="eyebrow">Mobiliario hecho para tu espacio</p>
+
+      <h1 id="page-title">Armarios a medida</h1>
+      <p>Soluciones pensadas para aprovechar cada rincón y acompañar la forma de vivir de cada hogar.</p>
+    </section>
+
+    <nav class="service-switcher">
+
+      <a href="armarios.html" class="pagina-actual">Armarios a medida</a>
+      <a href="decoracion.html">Decoración</a>
+    </nav>
+
+    <section class="service-feature">
+
+      <figure class="service-image">
+
+        <img src="img/muebles-a-medida.webp" alt="Armario integrado bajo un techo inclinado, con cajones y estantes de madera" width="500" height="333">
+        <figcaption>Un armario integrado aprovecha la forma singular de la buhardilla.</figcaption>
+      </figure>
+      <div class="service-copy">
+        <p class="eyebrow">Cada espacio, una posibilidad</p>
+
+        <h2 id="service-title">Un armario pensado para encajar</h2>
+        <p>Un armario a medida permite aprovechar el espacio disponible y dar respuesta a las necesidades de cada estancia. La proporción, la distribución y el acabado se consideran como parte de un mismo conjunto.</p>
+        <p>El resultado busca integrarse en el hogar con naturalidad: una pieza útil, hecha para convivir con el resto de los muebles y acompañar el día a día.</p>
+        <a class="text-link" href="contacto.html">Hablemos de tu proyecto <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="service-note">
+      <p class="eyebrow">Diseño con intención</p>
+
+      <h2 id="service-note-title">El espacio marca el comienzo</h2>
+      <p>Cada rincón tiene sus propias medidas y posibilidades. Pensar el mueble desde el lugar donde va a estar ayuda a que su presencia resulte práctica y coherente con el ambiente.</p>
+    </section>
+  </main>
+
+  <section class="newsletter-band">
+    <div class="container newsletter-inner">
+      <div class="newsletter-copy"><p class="eyebrow">Novedades del taller</p><h2 id="newsletter-title">Recibe noticias y promociones</h2><p>Novedades y promociones de La Buhardilla, directamente en tu correo.</p></div>
+
+      <!-- Los formularios solo tienen la parte HTML, sin un servicio de envío conectado. El navegador comprueba los campos required y el formato de los campos email antes de intentar enviarlos. -->
+      <form class="newsletter-form">
+
+        <!-- Relaciono cada label con su campo haciendo coincidir for e id. Pulsar la etiqueta también selecciona el campo. -->
+        <label for="newsletter-email">Correo electrónico</label>
+        <div class="form-row"><input id="newsletter-email" type="email" placeholder="tu@email.com" required><button class="button-link" type="submit">Suscribirme</button></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" data-region="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="footer-name" href="index.html">La Buhardilla Mobiliario</a><p>Mobiliario a medida, decoración y piezas con historia.</p></div>
+
+      <nav><h2>Explora</h2><ul class="footer-list"><li><a href="index.html">Inicio</a></li><li><a href="armarios.html">Armarios</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+
+      <nav><h2>Lo que hacemos</h2><ul class="footer-list"><li><a href="armarios.html">Armarios a medida</a></li><li><a href="decoracion.html">Decoración</a></li><li><a href="historia.html">Historia del negocio</a></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© La Buhardilla Mobiliario</p><p>Mobiliario, decoración y oficio desde 1996.</p></div>
+  </footer>
+</body>
+</html>
