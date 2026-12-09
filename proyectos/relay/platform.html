@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+    <!-- El viewport usa el ancho del dispositivo. Las hojas se cargan en orden:
+         primero la base visual y después las reglas de movimiento. -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Plataforma — RELAY.</title>
+        <link rel="icon" href="./img/brand/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="./css/estilos.css">
+        <link rel="stylesheet" href="./css/animaciones.css">
+        <script defer src="./js/main.js"></script>
+    </head>
+    <body>
+        <!-- Este es el primer enlace que alcanza Tab. Al usarlo se mueve el foco
+             al comienzo de main y se evita repetir la navegación. -->
+        <a class="skip-link" href="#contenido">Saltar al contenido</a>
+        <!-- Navegación entre documentos mediante enlaces relativos. -->
+        <header class="site-header">
+            <div class="l-container site-header__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-dark.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El indicador identifica la página actual desde el primer renderizado. -->
+                <nav class="site-nav" aria-label="Principal">
+                    <a class="site-nav__link" href="./index.html">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html" aria-current="page">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html">Movimiento</a>
+                    <a class="site-nav__link" href="./uso-ia.html">Uso de la IA</a>
+                </nav>
+                <!-- El checkbox nativo conserva estado y foco sin JavaScript. -->
+                <label class="theme-toggle">
+                    <input class="theme-toggle__input" type="checkbox">
+                    <span class="theme-toggle__track" aria-hidden="true"
+                        ><span class="theme-toggle__thumb"></span
+                    ></span>
+                    <span class="u-visually-hidden">Tema oscuro</span>
+                </label>
+                <!-- La flecha anticipa que se abre otra sección. -->
+                <a class="button button--primary" href="./platform.html#deployment"
+                    >Explorar plataforma
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+            </div>
+        </header>
+        <main id="contenido" tabindex="-1">
+            <!-- La portada interior presenta la página sin el escalonado reservado a Inicio. -->
+            <section class="hero hero--interior l-container">
+                <p class="hero__eyebrow technical">01 / Vista general de la plataforma</p>
+                <h1 class="hero__title">Infraestructura bajo control.</h1>
+                <p class="hero__description lead">
+                    Explora las herramientas de un despliegue predecible, desde la construcción de la imagen
+                    hasta la supervisión del servicio en marcha.
+                </p>
+                <p class="technical interior-note">Demostración conceptual interactiva</p>
+            </section>
+
+            <section id="deployment" class="l-container section-space section-border reveal" data-reveal>
+                <h2>Flujo de despliegue</h2>
+                <p class="lead">Un despliegue encadena varias comprobaciones. Sigue cada fase del flujo.</p>
+                <!-- Las fases, los conectores y ambos resultados viven en el HTML. -->
+                <div class="deployment dark-surface">
+                    <div class="panel-bar technical">
+                        <span>Simulación de despliegue</span><span>04 fases</span>
+                    </div>
+                    <!-- La lista ordenada expresa la secuencia del despliegue. Los conectores
+                         son decorativos y las etiquetas comunican el estado de cada fase. -->
+                    <ol class="deployment__steps">
+                        <li class="deployment__step">
+                            <div class="deployment__stage">
+                                <svg
+                                    class="icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"
+                                    />
+                                    <path d="M10 21.9V14L2.1 9.1" />
+                                    <path d="m10 14 11.9-6.9" />
+                                    <path d="M14 19.8v-8.1" />
+                                    <path d="M18 17.5V9.4" /></svg
+                                ><span class="technical">01</span>
+                            </div>
+                            <h3>Construcción</h3>
+                            <p>Crea la imagen del contenedor.</p>
+                            <!-- Los estados ocupan una misma celda para evitar saltos al cambiar el texto. -->
+                            <div class="deployment__state">
+                                <span class="deployment__pending technical">Pendiente</span>
+                                <span class="deployment__active technical">En curso</span>
+                                <span class="deployment__checked technical"
+                                    ><svg
+                                        class="icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                    Verificado</span
+                                >
+                            </div>
+                            <span class="deployment__connector" aria-hidden="true"></span>
+                        </li>
+                        <li class="deployment__step">
+                            <div class="deployment__stage">
+                                <svg
+                                    class="icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M20 6 9 17l-5-5" /></svg
+                                ><span class="technical">02</span>
+                            </div>
+                            <h3>Pruebas</h3>
+                            <p>Ejecuta comprobaciones automatizadas.</p>
+                            <div class="deployment__state">
+                                <span class="deployment__pending technical">Pendiente</span>
+                                <span class="deployment__active technical">En curso</span>
+                                <span class="deployment__checked technical"
+                                    ><svg
+                                        class="icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                    Verificado</span
+                                >
+                            </div>
+                            <span class="deployment__connector" aria-hidden="true"></span>
+                        </li>
+                        <li class="deployment__step">
+                            <div class="deployment__stage">
+                                <svg
+                                    class="icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                                    <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                                    <line x1="6" x2="6.01" y1="6" y2="6" />
+                                    <line x1="6" x2="6.01" y1="18" y2="18" /></svg
+                                ><span class="technical">03</span>
+                            </div>
+                            <h3>Despliegue</h3>
+                            <p>Inicia la aplicación.</p>
+                            <div class="deployment__state">
+                                <span class="deployment__pending technical">Pendiente</span>
+                                <span class="deployment__active technical">En curso</span>
+                                <span class="deployment__checked technical"
+                                    ><svg
+                                        class="icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                    Verificado</span
+                                >
+                            </div>
+                            <span class="deployment__connector" aria-hidden="true"></span>
+                        </li>
+                        <li class="deployment__step">
+                            <div class="deployment__stage">
+                                <svg
+                                    class="icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+                                    /></svg
+                                ><span class="technical">04</span>
+                            </div>
+                            <h3>En línea</h3>
+                            <p>Verifica la disponibilidad del servicio.</p>
+                            <div class="deployment__state">
+                                <span class="deployment__pending technical">Pendiente</span>
+                                <span class="deployment__active technical">En curso</span>
+                                <span class="deployment__checked technical"
+                                    ><svg
+                                        class="icon"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M20 6 9 17l-5-5" />
+                                    </svg>
+                                    Verificado</span
+                                >
+                            </div>
+                        </li>
+                    </ol>
+                    <!-- role=status identifica el resumen que cambia al ejecutar o reiniciar.
+                         Los botones tienen nombres visibles y el ejemplo funciona sin activarlos. -->
+                    <div class="deployment__footer">
+                        <div class="demo-status technical" role="status">
+                            <span class="demo-example">Ejemplo · Todas las comprobaciones superadas</span>
+                            <span class="demo-ready">Listo para ejecutar</span>
+                            <span class="deployment__running-status">Simulación en curso</span>
+                            <span class="demo-complete">Todas las comprobaciones superadas</span>
+                        </div>
+                        <!-- Las acciones conservan feedback y foco en la base. -->
+                        <div class="demo-controls">
+                            <button type="button" class="button button--primary" data-action="run-pipeline">
+                                Ejecutar simulación
+                            </button>
+                            <button
+                                type="button"
+                                class="button button--secondary"
+                                data-action="reset-pipeline"
+                            >
+                                Reiniciar simulación
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    <a class="inline-link" href="./uso-ia.html#especificacion">
+                        Las decisiones de diseño del despliegue
+                    </a>
+                </p>
+            </section>
+
+            <!-- El gráfico y su resumen pueden consultarse desde el enlace directo. -->
+            <section
+                id="monitoring"
+                class="l-container l-grid split section-space section-border reveal"
+                data-reveal
+            >
+                <div>
+                    <h2>Consulta qué está en marcha.</h2>
+                    <p class="lead">
+                        Supervisa el estado de los servicios y el uso de recursos desde una sola vista.
+                    </p>
+                </div>
+
+                <!-- El gráfico y la cifra usan los mismos datos simulados. title y desc describen la tendencia. -->
+                <figure class="cpu-chart dark-surface">
+                    <figcaption class="panel-bar technical">
+                        <span>Uso de CPU</span><span>Datos simulados</span>
+                    </figcaption>
+                    <div class="cpu-chart__reading">
+                        <strong>42,8<span>%</span></strong
+                        ><span class="technical">Últimos 60 minutos</span>
+                    </div>
+                    <svg viewBox="0 0 470 195" role="img" aria-labelledby="cpu-title cpu-desc">
+                        <title id="cpu-title">Uso simulado de CPU durante 60 minutos</title>
+                        <desc id="cpu-desc">
+                            El uso fluctúa aproximadamente entre el 26 y el 62 por ciento y termina en el 42,8
+                            por ciento.
+                        </desc>
+                        <path
+                            d="M48 20H439M48 52.125H439M48 84.25H439M48 116.375H439M48 148.5H439M48 20V148.5M146 20V148.5M244 20V148.5M341 20V148.5M439 20V148.5"
+                            stroke="#424242"
+                            fill="none"
+                        />
+                        <g fill="#a3a3a3" font-size="17">
+                            <text x="3" y="26">100%</text>
+                            <text x="13" y="58">75%</text>
+                            <text x="13" y="90">50%</text>
+                            <text x="13" y="122">25%</text>
+                            <text x="48" y="180">−60 min</text>
+                            <text x="439" y="180" text-anchor="end">0 min</text>
+                        </g>
+                        <polyline
+                            points="48,113 61,111 72,115 87,93 103,98 116,83 131,103 150,103 164,110 182,99 195,109 208,90 224,94 239,69 254,89 265,84 278,106 292,93 309,101 322,83 343,91 357,98 374,86 387,91 404,77 421,98 439,93.52"
+                            fill="none"
+                            stroke="#c4f82a"
+                            stroke-width="2"
+                        />
+                        <circle cx="439" cy="93.52" r="4" fill="#c4f82a" />
+                    </svg>
+                    <p class="cpu-chart__status status-signal technical">Sistemas en funcionamiento (demo)</p>
+                </figure>
+            </section>
+
+            <section id="scaling" class="l-container l-grid split section-space section-border reveal" data-reveal="">
+                <div>
+                    <h2>Escala según la demanda.</h2>
+                    <p class="lead">Explora tres perfiles de carga y compara su uso simulado de CPU.</p>
+                </div>
+                <!-- Los radios nativos gobiernan el arco y las cifras preexistentes. -->
+                <div class="resource-meter">
+                    <!-- El nombre común de los radios permite elegir un solo perfil.
+                         Normal está marcado de entrada y el porcentaje también figura en la opción. -->
+                    <fieldset class="resource-meter__options">
+                        <legend>Perfil de carga</legend>
+                        <label class="resource-meter__option"
+                            ><input type="radio" name="workload" value="idle"> <span>En reposo</span>
+                            <span class="technical">15 %</span></label
+                        >
+                        <label class="resource-meter__option"
+                            ><input type="radio" name="workload" value="normal" checked>
+                            <span>Normal</span> <span class="technical">42 %</span></label
+                        >
+                        <label class="resource-meter__option"
+                            ><input type="radio" name="workload" value="high"> <span>Alta</span>
+                            <span class="technical">85 %</span></label
+                        >
+                    </fieldset>
+                    <div class="resource-meter__ring">
+                        <div class="resource-meter__readout">
+                            <span class="technical">CPU simulada</span>
+                            <span class="resource-meter__value resource-meter__value--idle"
+                                ><strong>15<span> %</span></strong
+                                ><span class="technical">En reposo</span></span
+                            >
+                            <span class="resource-meter__value resource-meter__value--normal"
+                                ><strong>42<span> %</span></strong
+                                ><span class="technical">Normal</span></span
+                            >
+                            <span class="resource-meter__value resource-meter__value--high"
+                                ><strong>85<span> %</span></strong
+                                ><span class="technical">Alta</span></span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Las primeras filas enlazan a secciones reales. El último botón abre detalles en la misma página. -->
+            <section id="isolation" class="l-container l-grid split section-space section-border reveal" data-reveal>
+                <div>
+                    <h2>Mantén los entornos aislados.</h2>
+                    <p class="lead">
+                        Separa las cargas de desarrollo y producción para probar los cambios de forma
+                        independiente.
+                    </p>
+                </div>
+                <div>
+                    <ol class="editorial-list">
+                        <li>
+                            <span class="technical" aria-hidden="true">01</span
+                            ><a class="text-link" href="#deployment"
+                                >Flujo de despliegue
+                                <svg
+                                    class="button__icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" /></svg
+                            ></a>
+                        </li>
+                        <li>
+                            <span class="technical" aria-hidden="true">02</span
+                            ><a class="text-link" href="#monitoring"
+                                >Infraestructura en marcha
+                                <svg
+                                    class="button__icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" /></svg
+                            ></a>
+                        </li>
+                        <li>
+                            <span class="technical" aria-hidden="true">03</span
+                            ><a class="text-link" href="#scaling"
+                                >Escalado y recursos
+                                <svg
+                                    class="button__icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m12 5 7 7-7 7" /></svg
+                            ></a>
+                        </li>
+                        <li class="isolation-row">
+                            <span class="technical" aria-hidden="true">04</span
+                            ><span>Aislamiento de entornos</span>
+                            <!-- La ventana emergente nativa usa el mismo contenido que el fallback inline. -->
+                            <button
+                                class="button button--secondary technical-popover__trigger"
+                                type="button"
+                                popovertarget="environment-details"
+                            >
+                                Detalles técnicos
+                            </button>
+                        </li>
+                    </ol>
+                    <!-- popovertarget conecta los botones con este panel sin usar JavaScript. -->
+                    <div
+                        class="technical-popover"
+                        id="environment-details"
+                        popover
+                        aria-labelledby="environment-title"
+                        role="dialog"
+                    >
+                        <h3 id="environment-title">Entornos aislados.</h3>
+                        <p>
+                            Separa las cargas de desarrollo y producción mediante entornos de contenedores
+                            independientes. Cada entorno tiene su propia configuración y sus propios recursos.
+                        </p>
+                        <button
+                            class="button button--secondary technical-popover__close"
+                            type="button"
+                            popovertarget="environment-details"
+                            popovertargetaction="hide"
+                            autofocus
+                        >
+                            Cerrar
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- El pie conserva la misma navegación que la cabecera. La nota
+             identifica RELAY como proyecto conceptual y ayuda a interpretar las demos. -->
+        <footer class="site-footer dark-surface">
+            <div class="l-container site-footer__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-light.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El pie ofrece las mismas rutas relativas que la cabecera. -->
+                <nav class="site-nav" aria-label="Pie de página">
+                    <a class="site-nav__link" href="./index.html">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html" aria-current="page">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html">Movimiento</a>
+                    <a class="site-nav__link" href="./uso-ia.html">Uso de la IA</a>
+                    <a class="site-nav__link" href="../../index.html#proyectos">Volver al portfolio</a>
+                </nav>
+                <small>© 2026 RELAY / Proyecto conceptual</small>
+            </div>
+        </footer>
+    </body>
+</html>

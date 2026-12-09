@@ -1,0 +1,516 @@
+/* Movimiento de RELAY
+   estilos.css define cómo se ve cada estado. Aquí están las transiciones,
+   las entradas y las excepciones para la preferencia de movimiento reducido. */
+
+/* Para entender el CSS de esta página hay que distinguir una transición de
+   una animación con @keyframes. En el botón ya tenemos un color normal y
+   otro para :hover. Lo que hacemos con transition es decir cuánto tarda
+   en pasar de uno al otro. La ponemos en la regla base del botón para que
+   también funcione cuando sacamos el ratón. Con @keyframes escribimos
+   nosotros los fotogramas, como hacemos al aparecer el título de Inicio.
+
+   La duración indica cuánto tarda el cambio y el delay indica cuánto
+   esperamos antes de que arranque. La curva se ocupa de otra cosa:
+   reparte ese cambio a lo largo del tiempo. En cubic-bezier los valores X
+   corresponden al tiempo y los Y al avance. En este caso la curva
+   estándar nos sirve para que el gesto se note al principio y se suavice
+   al llegar al valor final. */
+/* Animo solo los colores y la escala que cambian al actuar. Así el foco y el
+   tamaño de la caja se conservan durante la pulsación. */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Aquí pongo una por una las propiedades que cambian en el botón. Con
+       transition: all también podría animarse un margen o un tamaño si más
+       adelante lo retocamos. La inversión de color dura 160 ms y la pulsación
+       100 ms. Con scale(0.98) reducimos un poco lo que se ve del botón
+       sin cambiar el espacio que ocupa. Así los enlaces de al lado siguen
+       quietos y el contorno de foco aparece en cuanto llegamos con Tab. */
+    .button--primary {
+        transition:
+            background-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+            border-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+            transform 100ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* El secundario suaviza el fondo y comparte el gesto de pulsación. El
+       cambio de color más expresivo queda en el CTA para distinguir la acción
+       principal cuando los dos botones aparecen juntos. */
+    .button--secondary {
+        transition:
+            background-color 160ms cubic-bezier(0.4, 0, 0.2, 1),
+            transform 100ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .button:active {
+        transform: scale(0.98);
+    }
+
+    /* La línea conserva su ancho en el layout. scaleX la abre desde el borde
+       izquierdo y el enlace actual conserva el indicador al salir el puntero. */
+    .site-nav__link::after,
+    .capability-nav .text-link__label::after {
+        visibility: visible;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ::after dibuja una línea aparte del texto y así no se mezcla con
+       text-decoration. Su ancho es fijo y solo cambia su escala horizontal.
+       aria-current conserva la línea sin interacción. El selector de foco
+       también permite verla al navegar con Tab, aunque el puntero esté lejos. */
+    .site-nav__link[aria-current='page']::after,
+    .site-nav__link:focus-visible::after,
+    .capability-nav a:focus-visible .text-link__label::after {
+        transform: scaleX(1);
+    }
+
+    /* La flecha responde al enlace completo. El foco de teclado puede
+       indicarla aunque el dispositivo carezca de puntero con hover. */
+    .button__icon {
+        transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    a:focus-visible .button__icon {
+        transform: translate(4px, -4px);
+    }
+
+    /* Aplico el gesto de puntero solo cuando el dispositivo principal puede
+       mantener hover. Un toque no tiene por qué dejar una flecha desplazada.
+       Las coordenadas de translate corresponden a X e Y: +4 va a la derecha
+       y -4 hacia arriba, porque el eje vertical de la pantalla crece hacia abajo. */
+    @media (hover: hover) {
+        a:hover .button__icon {
+            transform: translate(4px, -4px);
+        }
+
+        .site-nav__link:hover::after,
+        .capability-nav a:hover .text-link__label::after {
+            transform: scaleX(1);
+        }
+    }
+}
+
+/* El tema aplica las superficies al instante. La bolita es la única pieza
+   que interpola su posición y su color entre ambos estados del checkbox. */
+@media (prefers-reduced-motion: no-preference) {
+    /* En este caso partimos de un checkbox. Cuando está marcado, :checked
+       hace que estilos.css cambie el color y aplique translateX a la bolita.
+       Por eso la transición va en el thumb, que es lo que estamos moviendo.
+       La pista se queda en el mismo sitio y los colores de la página cambian
+       de golpe. Si el usuario reduce el movimiento, la bolita salta al otro
+       extremo y se sigue entendiendo si el tema oscuro está activado. */
+    .theme-toggle__thumb {
+        transition:
+            transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+            background-color 240ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+
+.hero--landing :is(.hero__eyebrow, .hero__title, .hero__description, .hero__actions) {
+    animation: hero-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* En la primera versión probé a dar a cada grupo una duración distinta.
+   Para que la entrada pareciera una cascada, cambié a una animación
+   escalonada: todos duran 600 ms, pero arrancan a los 0, 80, 160 y 240 ms.
+   Así mantienen el mismo ritmo y el último termina a los 840 ms. Con both,
+   cada grupo espera en el primer fotograma y conserva el último al acabar.
+   El selector parte de .hero--landing para limitar la cascada al texto de
+   Inicio. Los títulos interiores y el diagrama quedan fuera. */
+.hero--landing .hero__title {
+    animation-delay: 80ms;
+}
+.hero--landing .hero__description {
+    animation-delay: 160ms;
+}
+.hero--landing .hero__actions {
+    animation-delay: 240ms;
+}
+
+/* opacity: 0 oculta la pintura, pero el enlace puede recibir Tab. Cuando
+   el foco entra en el grupo de acciones, elimino la espera y la duración
+   para que el fotograma final y el contorno se vean en ese momento. */
+.hero--landing .hero__actions:focus-within {
+    animation-duration: 0s;
+    animation-delay: 0s;
+}
+
+/* Los fotogramas combinan transparencia con 16 px de recorrido vertical.
+   transform mueve la pintura del texto sin alterar el espacio que ocupa
+   junto al diagrama. La portada usa 600 ms para cada grupo. */
+@keyframes hero-enter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+/* En .reveal.is-revealed las clases van juntas porque se aplican al mismo
+   elemento. Primero JavaScript localiza los bloques con data-reveal y, al
+   entrar en pantalla, les pone is-revealed. Ese es el aviso que usa CSS
+   para empezar. Reutilizo los fotogramas de la portada, pero en 400 ms
+   porque el bloque entra de una vez. Si llegamos a él con un enlace de
+   la misma página, :target permite mostrarlo de golpe. */
+.reveal.is-revealed {
+    animation: hero-enter 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Un enlace enfocado mantiene visible su bloque también al navegar por anclas. */
+.reveal.is-revealed:focus-within,
+.reveal.is-revealed:target {
+    animation-duration: 0s;
+}
+
+/* Cuidado con utilizar el shorthand animation en la terminal. La regla
+   que activa las líneas tiene tres clases y es más específica que cada
+   regla con :nth-child(). Si aquí uso el shorthand sin indicar un retraso,
+   este pone animation-delay a cero y ganaría al retraso de cada línea.
+   Por eso separo nombre, duración y curva. La alternativa sería repetir
+   el selector más específico para cada retraso. Con both las líneas
+   esperan en el primer fotograma y permanecen visibles al acabar.
+   Reiniciar quita is-running y deja preparada la siguiente ejecución. */
+
+.terminal-demo.is-running .terminal-demo__line {
+    animation-name: terminal-enter;
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-fill-mode: both;
+}
+
+/* Cada retraso separa dos líneas por 400 ms. La primera sale al instante y la
+   última arranca a los 2.000 ms. Como una entrada tarda 240 ms, cada línea se
+   puede leer antes de que comience la siguiente. */
+.terminal-demo__line:nth-child(2) {
+    animation-delay: 400ms;
+}
+
+.terminal-demo__line:nth-child(3) {
+    animation-delay: 800ms;
+}
+
+.terminal-demo__line:nth-child(4) {
+    animation-delay: 1200ms;
+}
+
+.terminal-demo__line:nth-child(5) {
+    animation-delay: 1600ms;
+}
+
+.terminal-demo__line:nth-child(6) {
+    animation-delay: 2000ms;
+}
+
+/* La terminal usa 4 px de recorrido para que una línea no parezca salir
+   del sitio que le corresponde en el registro. Termina con opacity: 1
+   y translateY(0). El comando y el mensaje final son texto que ya existe
+   en el HTML, de modo que el ritmo cambia sin reescribir las líneas. */
+@keyframes terminal-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+/* Cada fase contiene «Pendiente», «En curso» y «Verificado» en la misma celda.
+   visibility conserva esa posición y step-end cambia el cartel de golpe
+   al terminar el turno. Los cuatro turnos suman 3.200 ms. */
+@keyframes deployment-hide-state {
+    from {
+        visibility: visible;
+    }
+    to {
+        visibility: hidden;
+    }
+}
+
+@keyframes deployment-show-state {
+    to {
+        visibility: visible;
+    }
+}
+
+/* Esta animación se utiliza para el color de cada etapa de la simulación.
+   Al utilizar 0 % y 100 % indicamos que el cajón empieza y termina con
+   su color normal. Entre el 25 % y el 75 % dejamos el borde lima y el
+   fondo resaltado. Como el turno dura 800 ms, hay 200 ms de entrada
+   y otros 200 ms de salida. A la vez se muestra «En curso», así que se
+   puede localizar la fase aunque cueste distinguir los colores. */
+@keyframes deployment-highlight {
+    0%,
+    100% {
+        background-color: var(--color-surface);
+        border-color: var(--color-border);
+    }
+    25%,
+    75% {
+        background-color: #303822;
+        border-color: var(--color-lime);
+    }
+}
+
+/* Uso esta media query para consultar la preferencia del usuario. Si
+   tiene activado el movimiento reducido, no se aplica la secuencia de
+   800 ms por fase. En ese caso estilos.css muestra directamente el
+   resultado completo, con las mismas etiquetas de estado. */
+@media (prefers-reduced-motion: no-preference) {
+    .deployment.is-running .deployment__step {
+        animation: deployment-highlight 800ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* El estado pendiente tiene duración cero y conserva el fotograma final
+       con forwards. Su delay es el tiempo que falta para iniciar su fase. En
+       cambio, «En curso» se mantiene visible los 800 ms de su turno y
+       step-end lo oculta al final. Antes de empezar, manda visibility: hidden.
+       El estado verificado también dura cero, pero su retraso termina al
+       acabar el turno para que siga a «En curso» sin cruzarse. */
+    .deployment.is-running .deployment__pending {
+        display: inline-flex;
+        animation: deployment-hide-state 0ms step-end forwards;
+    }
+
+    .deployment.is-running .deployment__active {
+        display: inline-flex;
+        visibility: hidden;
+        color: var(--color-lime);
+        animation: deployment-hide-state 800ms step-end forwards;
+    }
+
+    .deployment.is-running .deployment__checked,
+    .deployment.is-running .demo-complete {
+        visibility: hidden;
+        animation: deployment-show-state 0ms step-end forwards;
+    }
+
+    .deployment.is-running .demo-status {
+        display: grid;
+    }
+
+    .deployment.is-running .deployment__running-status,
+    .deployment.is-running .demo-complete {
+        grid-area: 1 / 1;
+    }
+
+    .deployment.is-running .deployment__running-status {
+        display: inline;
+        animation: deployment-hide-state 0ms step-end forwards;
+    }
+
+    /* Los retrasos coinciden en los límites. Por ejemplo, a los 800 ms termina
+       Construcción y empieza Pruebas. A los 3.200 ms se oculta el mensaje de
+       progreso y se muestra el resultado en la misma celda de la cuadrícula.
+       Quitar is-running elimina todas estas reglas. Así el reinicio vuelve a
+       los estados de estilos.css aunque la secuencia estuviera a medias. */
+    .deployment.is-running .deployment__step:nth-child(1) .deployment__checked,
+    .deployment.is-running .deployment__step:nth-child(2),
+    .deployment.is-running .deployment__step:nth-child(2) .deployment__pending,
+    .deployment.is-running .deployment__step:nth-child(2) .deployment__active {
+        animation-delay: 800ms;
+    }
+
+    .deployment.is-running .deployment__step:nth-child(2) .deployment__checked,
+    .deployment.is-running .deployment__step:nth-child(3),
+    .deployment.is-running .deployment__step:nth-child(3) .deployment__pending,
+    .deployment.is-running .deployment__step:nth-child(3) .deployment__active {
+        animation-delay: 1600ms;
+    }
+
+    .deployment.is-running .deployment__step:nth-child(3) .deployment__checked,
+    .deployment.is-running .deployment__step:nth-child(4),
+    .deployment.is-running .deployment__step:nth-child(4) .deployment__pending,
+    .deployment.is-running .deployment__step:nth-child(4) .deployment__active {
+        animation-delay: 2400ms;
+    }
+
+    .deployment.is-running .deployment__step:nth-child(4) .deployment__checked,
+    .deployment.is-running .deployment__running-status,
+    .deployment.is-running .demo-complete {
+        animation-delay: 3200ms;
+    }
+}
+
+/* En este caso animo stroke-dashoffset para desplazar el patrón verde.
+   stroke-dasharray divide el trazo en una raya y un hueco. En el primer
+   cable son 8 unidades pintadas y 21 libres, de modo que un ciclo completo
+   mide 29 unidades. Al desplazarlo esa distancia, el final se parece al
+   inicio y la repetición no da un salto. linear mantiene la velocidad
+   durante los 1.200 ms e infinite vuelve a arrancar al terminar.
+   El cable gris queda debajo y se ve incluso al detener la señal. */
+@keyframes flujo-datos {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -29;
+    }
+}
+
+/* Cada path parte del desplazamiento que ya figura en el SVG. Al segundo
+   se le resta 54 a -29 para llegar a -83. Al tercero se le resta 36 a -10
+   para llegar a -46. El signo negativo hace avanzar el dibujo en el
+   sentido del trazado y cada resta completa un patrón sin dejar un salto.
+   Los tres comparten periodo, aunque cada uno recorra una distancia distinta. */
+@keyframes flujo-datos-segundo {
+    from {
+        stroke-dashoffset: -29;
+    }
+    to {
+        stroke-dashoffset: -83;
+    }
+}
+
+@keyframes flujo-datos-tercero {
+    from {
+        stroke-dashoffset: -10;
+    }
+    to {
+        stroke-dashoffset: -46;
+    }
+}
+
+/* En este caso estamos comprobando si la casilla de pausa está marcada.
+   Con :has() buscamos ese :checked dentro del diagrama y a sus trazos
+   les ponemos animation-play-state: paused. Esto congela la raya donde
+   estaba. Al quitar la marca vuelve a avanzar desde ese punto. */
+.architecture:has(.architecture__pause-input:checked) .architecture__flow {
+    animation-play-state: paused;
+}
+
+.architecture__flow:first-child {
+    animation: flujo-datos 1200ms linear infinite;
+}
+
+.architecture__flow:nth-child(2) {
+    animation: flujo-datos-segundo 1200ms linear infinite;
+}
+
+.architecture__flow:nth-child(3) {
+    animation: flujo-datos-tercero 1200ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .architecture .architecture__flow {
+        animation: none;
+    }
+}
+
+/* Con @property registro --resource-load. Una variable declarada en
+   :root guarda un valor, pero por sí sola el navegador no sabe que debe
+   interpolarse como porcentaje. syntax declara ese tipo, inherits
+   permite que el anillo hijo reciba el valor del medidor y initial-value
+   fija 42 % como valor inicial. Así podemos animar el arco entre perfiles
+   y mostrar la cifra nueva al pulsar el radio. */
+
+/* El gradiente lee el porcentaje como posición del corte entre el tramo
+   lima y la pista gris. Entre 42 % y 85 % el navegador puede calcular,
+   por ejemplo, un corte intermedio del 60 %. El valor inicial coincide con
+   el perfil Normal. Si el navegador no registra la propiedad, el porcentaje
+   sigue llegando al gradiente y el arco puede saltar al nuevo perfil. */
+@property --resource-load {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 42%;
+}
+
+/* La curva estándar hace más lento el final del recorrido. La consulta de
+   movimiento conserva el cambio instantáneo cuando se prefiere reducirlo. */
+@media (prefers-reduced-motion: no-preference) {
+    .resource-meter {
+        transition: --resource-load 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+/* Aquí utilizo un popover para que el propio navegador se encargue de
+   abrir con el botón, cerrar con Escape y gestionar el foco. La condición
+   @supports comprueba si existe :popover-open. Si el navegador no conoce
+   ese selector, queda el texto en línea y evitamos que una regla de
+   opacity: 0 lo deje invisible. */
+@supports (selector(:popover-open)) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* En la salida, allow-discrete mantiene display y overlay hasta el último
+           fotograma. Así la ventana puede bajar y perder opacidad durante 240 ms
+           antes de desaparecer de la capa superior. */
+        .technical-popover {
+            opacity: 0;
+            transform: translateY(8px);
+            transition:
+                opacity 240ms cubic-bezier(0.4, 0, 1, 1),
+                transform 240ms cubic-bezier(0.4, 0, 1, 1),
+                display 240ms allow-discrete,
+                overlay 240ms allow-discrete;
+        }
+
+        /* Al abrir, el selector del estado visible cambia la curva y el punto de
+           llegada. Al cerrar deja de coincidir y vuelve a regir la curva de salida.
+           opacity y transform tienen valores intermedios. display y overlay
+           son discretas: saltan entre estados. En este cierre mantienen el panel
+           renderizado y en la capa superior mientras dura la parte visible del efecto. */
+        .technical-popover:popover-open {
+            opacity: 1;
+            transform: translateY(0);
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Al utilizar popover, antes de abrir la ventana su display es none.
+           Por eso necesitamos @starting-style, que marca cómo debe verse en el
+           primer momento en el que aparece. Aquí la ponemos transparente y 8 px
+           más abajo. Después sube hasta su sitio y la curva la frena al final. */
+        @starting-style {
+            .technical-popover:popover-open {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+        }
+    }
+}
+
+/* Para esta animación utilizamos la View Transition API. navigation viene
+   desactivado por defecto y aquí lo ponemos en auto. Cuando seguimos un
+   enlace, el navegador captura la página que se va y la que se abre para
+   hacer el fundido. Las dos tienen que activar el efecto, por eso va en
+   la hoja que ya cargan las tres páginas. La mezcla dura 240 ms y queda
+   desactivada cuando se prefiere movimiento reducido. */
+@media (prefers-reduced-motion: no-preference) {
+    /* El mismo origen implica compartir protocolo, dominio y puerto. Ambas
+       páginas deben aceptar el efecto, por eso está en el CSS compartido.
+       Para probarlo en local se navega por enlaces desde un servidor HTTP.
+       El navegador gestiona las imágenes y el fundido, de modo que no hay que
+       interceptar enlaces ni cambiar el historial con JavaScript. */
+    @view-transition {
+        navigation: auto;
+    }
+
+    /* Estos selectores indican respectivamente la vista antigua y la nueva.
+       Aquí personalizo tanto la duración como la curva. Es importante poner
+       el mismo tiempo en ambas porque se ejecutan a la vez: una desaparece
+       mientras la otra aparece. */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 240ms;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+/* Para el movimiento reducido utilizo animation: none en las entradas de
+   texto. Si solo pongo la duración a cero, puede seguir existiendo el
+   delay y both puede dejar la línea transparente durante esa espera.
+   Lo que quiero en esta versión es poder leer el bloque desde el primer
+   instante. Las demás familias consultan la preferencia en sus propias
+   reglas y conservan la señal o el resultado en estado estático. */
+@media (prefers-reduced-motion: reduce) {
+    .hero--landing :is(.hero__eyebrow, .hero__title, .hero__description, .hero__actions),
+    .reveal.is-revealed,
+    .terminal-demo.is-running .terminal-demo__line {
+        animation: none;
+    }
+}

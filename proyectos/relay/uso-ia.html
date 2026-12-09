@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+    <!-- El viewport usa el ancho del dispositivo. Las hojas se cargan en orden:
+         primero la base visual y después las reglas de movimiento. -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Uso de la IA — RELAY.</title>
+        <link rel="icon" href="./img/brand/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="./css/estilos.css">
+        <link rel="stylesheet" href="./css/animaciones.css">
+        <script defer src="./js/main.js"></script>
+    </head>
+    <body>
+        <!-- Este es el primer enlace que alcanza Tab. Al usarlo se mueve el foco
+             al comienzo de main y se evita repetir la navegación. -->
+        <a class="skip-link" href="#contenido">Saltar al contenido</a>
+        <!-- Navegación entre documentos mediante enlaces relativos. -->
+        <header class="site-header">
+            <div class="l-container site-header__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-dark.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El indicador identifica la página actual desde el primer renderizado. -->
+                <nav class="site-nav" aria-label="Principal">
+                    <a class="site-nav__link" href="./index.html">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html">Movimiento</a>
+                    <a class="site-nav__link" href="./uso-ia.html" aria-current="page">Uso de la IA</a>
+                </nav>
+                <!-- El checkbox nativo conserva estado y foco sin JavaScript. -->
+                <label class="theme-toggle">
+                    <input class="theme-toggle__input" type="checkbox">
+                    <span class="theme-toggle__track" aria-hidden="true"
+                        ><span class="theme-toggle__thumb"></span
+                    ></span>
+                    <span class="u-visually-hidden">Tema oscuro</span>
+                </label>
+                <!-- La flecha anticipa que se abre otra sección. -->
+                <a class="button button--primary" href="./platform.html#deployment"
+                    >Explorar plataforma
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+            </div>
+        </header>
+        <main id="contenido" tabindex="-1">
+            <section class="hero hero--interior l-container l-grid workflow-hero">
+                <div>
+                    <p class="hero__eyebrow technical">Metodología de la práctica</p>
+                    <h1 class="hero__title">Uso de la IA</h1>
+                    <p class="hero__description lead">
+                        Así se construyó RELAY, desde las decisiones del Project Spec MD hasta
+                        la implementación de las animaciones de la entrega.
+                    </p>
+                </div>
+                <dl class="workflow-summary dark-surface">
+                    <div>
+                        <dt class="technical">Base del sitio</dt>
+                        <dd>Generada con IA</dd>
+                    </div>
+                    <div>
+                        <dt class="technical">Animaciones CSS</dt>
+                        <dd>Investigadas y escritas a mano</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="l-container section-border workflow" aria-labelledby="flujo">
+                <h2 id="flujo">Flujo de trabajo</h2>
+                <ol class="workflow__steps" role="list">
+                    <li id="especificacion" class="workflow__step reveal" data-reveal>
+                        <span class="workflow__number technical" aria-hidden="true">01</span>
+                        <div class="workflow__card">
+                            <div class="panel-bar">Project Spec MD</div>
+                            <div class="workflow__copy">
+                                <h3>Definir el proyecto</h3>
+                                <p>
+                                    Antes de implementar RELAY, definí en el Project Spec MD
+                                    qué páginas debía tener el sitio y qué elementos necesitaba
+                                    cada una, como el diagrama de arquitectura, la terminal y
+                                    la simulación de despliegue.
+                                </p>
+                                <p>
+                                    El documento también fijó la jerarquía visual de titulares,
+                                    texto y etiquetas técnicas. Elegí Space Grotesk para la
+                                    lectura, IBM Plex Mono para las etiquetas y una paleta
+                                    de blancos, negros y grises con acentos en verde lima.
+                                    Estas decisiones se apoyaron en dos estilos visuales.
+                                </p>
+                                <dl class="workflow__styles">
+                                    <div>
+                                        <dt>Swiss Technology</dt>
+                                        <dd>
+                                            Espacio en blanco, alineaciones precisas y
+                                            <a href="./movimiento.html#anim-10">transiciones breves entre páginas</a>.
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt>Industrial Minimalism</dt>
+                                        <dd>
+                                            Retículas, etiquetas técnicas y módulos de aspecto
+                                            industrial, como los del
+                                            <a href="./platform.html#deployment">flujo de despliegue</a>.
+                                        </dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="aclaracion" class="workflow__step reveal" data-reveal>
+                        <span class="workflow__number technical" aria-hidden="true">02</span>
+                        <div class="workflow__card">
+                            <div class="panel-bar">Conversación con el agente</div>
+                            <div class="workflow__copy">
+                                <h3>Resolver las ambigüedades</h3>
+                                <p>
+                                    Compartí la especificación con un agente de IA y le pedí que
+                                    preguntara por los requisitos abiertos o con más de una
+                                    interpretación. Respondí a sus preguntas antes de encargarle
+                                    la primera versión.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="generacion" class="workflow__step reveal" data-reveal>
+                        <span class="workflow__number technical" aria-hidden="true">03</span>
+                        <div class="workflow__card">
+                            <div class="panel-bar">Primera versión del sitio</div>
+                            <div class="workflow__copy">
+                                <h3>Generar la base de RELAY</h3>
+                                <p>
+                                    Con el Project Spec MD y las aclaraciones como guía, el agente
+                                    generó la estructura de las páginas, la maquetación y los
+                                    componentes que sirvieron de base a la web.
+                                </p>
+                                <p>
+                                    Durante la implementación utilicé el framework
+                                    <strong>{ai} Engineering</strong> como capa de gobernanza
+                                    (<i lang="en">harness</i>) del trabajo con agentes de IA.
+                                    Define las reglas del proyecto y las comprobaciones que
+                                    deben superar los cambios antes de darse por terminados.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                    <li id="animaciones" class="workflow__step reveal" data-reveal>
+                        <span class="workflow__number technical" aria-hidden="true">04</span>
+                        <div class="workflow__card dark-surface">
+                            <div class="panel-bar">Implementación manual en CSS</div>
+                            <div class="workflow__copy">
+                                <h3>Investigar y escribir las animaciones a mano</h3>
+                                <p>
+                                    Investigué cada efecto e implementé a mano todas las animaciones
+                                    de <a href="./css/animaciones.css"><code>animaciones.css</code></a>.
+                                    Escribir las transiciones, los fotogramas clave y sus variantes
+                                    de movimiento reducido formaba parte del objetivo didáctico de
+                                    la práctica.
+                                </p>
+                                <a class="inline-link" href="./movimiento.html#ejercicios">
+                                    Ver los ejercicios de animación
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+        </main>
+        <!-- El pie conserva la misma navegación que la cabecera. La nota
+             identifica RELAY como proyecto conceptual y ayuda a interpretar las demos. -->
+        <footer class="site-footer dark-surface">
+            <div class="l-container site-footer__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-light.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El pie ofrece las mismas rutas relativas que la cabecera. -->
+                <nav class="site-nav" aria-label="Pie de página">
+                    <a class="site-nav__link" href="./index.html">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html">Movimiento</a>
+                    <a class="site-nav__link" href="./uso-ia.html" aria-current="page">Uso de la IA</a>
+                    <a class="site-nav__link" href="../../index.html#proyectos">Volver al portfolio</a>
+                </nav>
+                <small>© 2026 RELAY / Proyecto conceptual</small>
+            </div>
+        </footer>
+    </body>
+</html>

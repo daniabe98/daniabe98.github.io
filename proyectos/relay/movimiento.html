@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="es">
+    <!-- El viewport usa el ancho del dispositivo. Las hojas se cargan en orden:
+         primero la base visual y después las reglas de movimiento. -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Guía de movimiento — RELAY.</title>
+        <link rel="icon" href="./img/brand/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="./css/estilos.css">
+        <link rel="stylesheet" href="./css/animaciones.css">
+        <script defer src="./js/main.js"></script>
+    </head>
+    <body>
+        <!-- Este es el primer enlace que alcanza Tab. Al usarlo se mueve el foco
+             al comienzo de main y se evita repetir la navegación. -->
+        <a class="skip-link" href="#contenido">Saltar al contenido</a>
+        <!-- Navegación entre documentos mediante enlaces relativos. -->
+        <header class="site-header">
+            <div class="l-container site-header__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-dark.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El indicador identifica la página actual desde el primer renderizado. -->
+                <nav class="site-nav" aria-label="Principal">
+                    <a class="site-nav__link" href="./index.html">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html" aria-current="page"
+                        >Movimiento</a
+                    >
+                    <a class="site-nav__link" href="./uso-ia.html">Uso de la IA</a>
+                </nav>
+                <!-- El checkbox nativo conserva estado y foco sin JavaScript. -->
+                <label class="theme-toggle">
+                    <input class="theme-toggle__input" type="checkbox">
+                    <span class="theme-toggle__track" aria-hidden="true"
+                        ><span class="theme-toggle__thumb"></span
+                    ></span>
+                    <span class="u-visually-hidden">Tema oscuro</span>
+                </label>
+                <!-- La flecha anticipa que se abre otra sección. -->
+                <a class="button button--primary" href="./platform.html#deployment"
+                    >Explorar plataforma
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+            </div>
+        </header>
+        <main id="contenido" tabindex="-1">
+            <section class="hero hero--interior l-container">
+                <p class="hero__eyebrow technical">
+                    Guía de diseño del movimiento · implementación pendiente
+                </p>
+                <h1 class="hero__title">Guía de movimiento.</h1>
+                <p class="hero__description lead">
+                    Guía de las transiciones y secuencias de RELAY. Recoge los valores utilizados,
+                    qué dispara cada efecto y cómo cambia con la preferencia de movimiento reducido.
+                </p>
+            </section>
+
+            <!-- El índice enlaza a identificadores de esta misma página. Su posición
+                 lateral en pantallas amplias se decide desde la cuadrícula. -->
+            <div class="l-container l-grid guide-layout">
+                <nav class="guide-nav" aria-label="Índice de la guía">
+                    <p class="technical">En esta guía</p>
+                    <ul>
+                        <li><a href="#caracter">Carácter</a></li>
+                        <li><a href="#tokens">Tokens</a></li>
+                        <li><a href="#inventario">Inventario</a></li>
+                        <li><a href="#ejercicios">Ejercicios</a></li>
+                        <li><a href="#decisiones">Decisiones</a></li>
+                        <li><a href="#fuentes">Referencias</a></li>
+                    </ul>
+                </nav>
+                <div class="guide-content">
+                    <section id="caracter">
+                        <h2>Carácter</h2>
+                        <h3>Preciso</h3>
+                        <p>
+                            Las trayectorias breves y los cambios definidos acompañan a una interfaz
+                            de ingeniería. El foco, la fase activa y el resultado deben distinguirse
+                            con claridad.
+                        </p>
+                        <h3>Resolutivo</h3>
+                        <p>
+                            La respuesta visual llega en cuanto se actúa. Las secuencias más largas
+                            sirven para explicar operaciones simuladas y dejan disponible la
+                            navegación.
+                        </p>
+                        <h3>Fluido</h3>
+                        <p>
+                            El movimiento conecta estados y páginas con trayectorias moderadas. El
+                            flujo de datos tendrá una velocidad constante para distinguirlo del
+                            gesto puntual de un control.
+                        </p>
+                    </section>
+                    <!-- Los valores se agrupan por función para poder compararlos con las fichas. -->
+                    <section id="tokens">
+                        <h2>Tokens previstos</h2>
+                        <p>
+                            100 ms corresponde a una pulsación y 800 ms al intervalo entre fases. La
+                            tabla agrupa los tiempos, curvas y desplazamientos del CSS. El valor de 24 px queda reservado.
+                        </p>
+                        <div
+                            class="guide-table"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Valores de referencia"
+                        >
+                            <table>
+                                <caption>
+                                    Valores de referencia
+                                </caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Token</th>
+                                        <th scope="col">Valor previsto</th>
+                                        <th scope="col">Uso</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><code>--motion-instant</code></th>
+                                        <td><code>100 ms</code></td>
+                                        <td>Pulsación</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-fast</code></th>
+                                        <td><code>160 ms</code></td>
+                                        <td>Microinteracciones</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-normal</code></th>
+                                        <td><code>240 ms</code></td>
+                                        <td>Cambios de estado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-slow</code></th>
+                                        <td><code>400 ms</code></td>
+                                        <td>Aparición secundaria</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-entrance</code></th>
+                                        <td><code>600 ms</code></td>
+                                        <td>Portada y medidor</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-cycle</code></th>
+                                        <td><code>1.200 ms</code></td>
+                                        <td>Flujo SVG</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-stagger</code></th>
+                                        <td><code>80 ms</code></td>
+                                        <td>Retraso progresivo</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-log-interval</code></th>
+                                        <td><code>400 ms</code></td>
+                                        <td>Intervalo de terminal</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-stage-interval</code></th>
+                                        <td><code>800 ms</code></td>
+                                        <td>Intervalo entre fases</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--ease-linear</code></th>
+                                        <td><code>linear</code></td>
+                                        <td>Flujo de datos</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--ease-standard</code></th>
+                                        <td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td>
+                                        <td>Cambios de estado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--ease-enter</code></th>
+                                        <td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td>
+                                        <td>Entrada</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--ease-exit</code></th>
+                                        <td><code>cubic-bezier(0.4, 0, 1, 1)</code></td>
+                                        <td>Salida</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-distance-xs</code></th>
+                                        <td><code>4 px</code></td>
+                                        <td>Gesto breve</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-distance-sm</code></th>
+                                        <td><code>8 px</code></td>
+                                        <td>Ventana técnica</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-distance-md</code></th>
+                                        <td><code>16 px</code></td>
+                                        <td>Entrada de bloques</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>--motion-distance-lg</code></th>
+                                        <td><code>24 px</code></td>
+                                        <td>Reservado</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <!-- Los encabezados de fila enlazan cada efecto con su ficha. -->
+                    <section id="inventario">
+                        <h2>Inventario de movimiento</h2>
+                        <p>
+                            Desplaza la tabla horizontalmente si hace falta. Cada ID lleva a su
+                            ficha.
+                        </p>
+                        <div
+                            class="guide-table guide-table--inventory"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Inventario implementado"
+                        >
+                            <table>
+                                <caption>
+                                    Inventario implementado
+                                </caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Elemento y página</th>
+                                        <th scope="col">Disparador</th>
+                                        <th scope="col">Tipo</th>
+                                        <th scope="col">Propiedades</th>
+                                        <th scope="col">Duración y retraso</th>
+                                        <th scope="col">Curva</th>
+                                        <th scope="col">Propósito</th>
+                                        <th scope="col">Reducido</th>
+                                        <th scope="col">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-01">ANIM-01a</a></th>
+                                        <td>Botones y enlaces con flecha · todas</td>
+                                        <td>Hover o foco</td>
+                                        <td>Microinteracción</td>
+                                        <td>background-color, color, border-color, transform</td>
+                                        <td>160 ms, sin retraso</td>
+                                        <td>standard</td>
+                                        <td>Indicar disponibilidad y dirección</td>
+                                        <td>Color y foco inmediatos</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-01">ANIM-01b</a></th>
+                                        <td>Botones · todas</td>
+                                        <td>Pulsación</td>
+                                        <td>Transformación 2D</td>
+                                        <td>transform</td>
+                                        <td>100 ms, sin retraso</td>
+                                        <td>standard</td>
+                                        <td>Confirmar pulsación</td>
+                                        <td>Estado de presión sin escala</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-01">ANIM-01c</a></th>
+                                        <td>Navegación y franja de capacidades</td>
+                                        <td>Hover, foco o página actual</td>
+                                        <td>Subrayado</td>
+                                        <td>transform</td>
+                                        <td>160 ms, sin retraso</td>
+                                        <td>standard</td>
+                                        <td>Señalar el enlace y la página actual</td>
+                                        <td>Subrayado inmediato</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-02">ANIM-02</a></th>
+                                        <td>Interruptor · todas</td>
+                                        <td>Cambio del checkbox</td>
+                                        <td>Control binario</td>
+                                        <td>transform, background-color</td>
+                                        <td>240 ms, sin retraso</td>
+                                        <td>standard</td>
+                                        <td>Mostrar el estado del tema</td>
+                                        <td>Salto inmediato</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-03">ANIM-03</a></th>
+                                        <td>Portada · Inicio</td>
+                                        <td>Carga</td>
+                                        <td>Entrada escalonada</td>
+                                        <td>opacity, transform</td>
+                                        <td>
+                                            600 ms por grupo, 0/80/160/240 ms de retraso. Total 840
+                                            ms
+                                        </td>
+                                        <td>enter</td>
+                                        <td>Guiar la lectura</td>
+                                        <td>Grupos visibles al instante</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-04">ANIM-04</a></th>
+                                        <td>
+                                            Bloques con data-reveal · Inicio, Plataforma y Uso de la IA
+                                        </td>
+                                        <td>Primera entrada visible</td>
+                                        <td>Aparición</td>
+                                        <td>opacity, transform</td>
+                                        <td>400 ms, sin retraso</td>
+                                        <td>enter</td>
+                                        <td>Orientar entre bloques</td>
+                                        <td>Contenido visible</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-05">ANIM-05</a></th>
+                                        <td>Terminal · Inicio</td>
+                                        <td>Ejecutar demostración</td>
+                                        <td>Secuencia de seis líneas</td>
+                                        <td>opacity, transform</td>
+                                        <td>
+                                            240 ms por línea, 400 ms de intervalo. Total 2.240 ms
+                                        </td>
+                                        <td>standard</td>
+                                        <td>Mostrar el orden del registro</td>
+                                        <td>Registro completo inmediato</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-06">ANIM-06</a></th>
+                                        <td>Flujo de despliegue · Plataforma</td>
+                                        <td>Ejecutar simulación</td>
+                                        <td>Secuencia de cuatro fases</td>
+                                        <td>background-color, border-color, visibility</td>
+                                        <td>
+                                            160–240 ms por cambio, 800 ms por fase. Total 3.200 ms
+                                        </td>
+                                        <td>standard</td>
+                                        <td>Explicar precedencia y avance</td>
+                                        <td>Resultado final inmediato</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-07">ANIM-07</a></th>
+                                        <td>Diagrama · Inicio</td>
+                                        <td>Carga y control de pausa</td>
+                                        <td>Bucle SVG</td>
+                                        <td>stroke-dashoffset, opacity</td>
+                                        <td>1.200 ms por ciclo</td>
+                                        <td>linear</td>
+                                        <td>Ilustrar rutas de datos</td>
+                                        <td>Trazos estáticos</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-08">ANIM-08</a></th>
+                                        <td>Medidor · Plataforma</td>
+                                        <td>Cambio de perfil</td>
+                                        <td>Interpolación de arco</td>
+                                        <td>--resource-load</td>
+                                        <td>600 ms, cifra inmediata</td>
+                                        <td>standard</td>
+                                        <td>Comparar la carga simulada</td>
+                                        <td>Arco y cifra inmediatos</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-09">ANIM-09</a></th>
+                                        <td>Detalles técnicos · Plataforma</td>
+                                        <td>Detalles técnicos, Cerrar o Escape</td>
+                                        <td>Entrada y salida</td>
+                                        <td>opacity, transform, display, overlay</td>
+                                        <td>240 ms de entrada y 240 ms de salida</td>
+                                        <td>enter / exit</td>
+                                        <td>Vincular información y acción</td>
+                                        <td>Apertura y cierre inmediatos</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><a href="#anim-10">ANIM-10</a></th>
+                                        <td>Documentos · todas</td>
+                                        <td>Clic o activación con teclado</td>
+                                        <td>Fundido cruzado</td>
+                                        <td>opacity</td>
+                                        <td>240 ms, sin retraso</td>
+                                        <td>standard</td>
+                                        <td>Mantener continuidad entre vistas</td>
+                                        <td>Navegación inmediata</td>
+                                        <td>Implementado</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <!-- Cada artículo amplía una fila del inventario y permite enlazar
+                         directamente a los selectores y la comprobación de ese efecto. -->
+                    <section id="ejercicios">
+                        <h2>Ejercicios</h2>
+                        <p>
+                            <a href="./uso-ia.html#animaciones">Cómo se hicieron a mano las animaciones</a>
+                        </p>
+                        <article id="anim-01">
+                            <h3>ANIM-01 · Botones y enlaces</h3>
+                            <p class="guide-note">Nivel 1/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.button, .button--primary, .button--secondary, .button__icon,
+                                    .site-nav__link, .text-link</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Pseudoclases, pseudoelementos,
+                                transition-property y transform-origin.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Ratón, tacto y teclado
+                                responden sin saltos. El indicador de página actual se conserva.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Por qué conviene evitar transition: all
+                                y variar el ancho del subrayado?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-02">
+                            <h3>ANIM-02 · Interruptor de tema</h3>
+                            <p class="guide-note">Nivel 1/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.theme-toggle, .theme-toggle__input, .theme-toggle__track,
+                                    .theme-toggle__thumb</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Estado checked, selector :has() y
+                                transform.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> El interruptor y el tema
+                                quedan sincronizados, con foco y contraste visibles.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Qué coste tendría aplicar la misma
+                                transición a todas las superficies?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-03">
+                            <h3>ANIM-03 · Entrada secuencial de portada</h3>
+                            <p class="guide-note">Nivel 2/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.hero--landing .hero__eyebrow, .hero__title,
+                                    .hero__description, .hero__actions</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Keyframes, retrasos y persistencia del
+                                estado final.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Los cuatro grupos aparecen
+                                una vez en orden y conservan posición y foco. El SVG queda fuera de
+                                esta secuencia.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Cómo conservarías el contenido ante un
+                                fallo de CSS y evitarías enfocar un CTA invisible?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-04">
+                            <h3>ANIM-04 · Aparición en el área visible</h3>
+                            <p class="guide-note">Nivel 3/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code>[data-reveal], .reveal.is-revealed</code>
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> IntersectionObserver como disparador,
+                                clases y keyframes.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Las capacidades, la
+                                experiencia de desarrollo y la monitorización permanecen accesibles
+                                y la entrada no se repite al volver.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Qué sucede si un elemento nunca alcanza
+                                el umbral del observador?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-05">
+                            <h3>ANIM-05 · Terminal de despliegue</h3>
+                            <p class="guide-note">Nivel 2/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.terminal-demo, .terminal-demo__line,
+                                    .terminal-demo.is-running,
+                                    [data-action=&quot;run-terminal&quot;],
+                                    [data-action=&quot;reset-terminal&quot;]</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Retrasos secuenciales, keyframes
+                                reutilizables y estado final.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> El registro conserva sus
+                                seis líneas, el panel no cambia de tamaño y se puede reiniciar y
+                                repetir.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Qué relación hay entre la duración de
+                                cada entrada y el retraso entre líneas?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-06">
+                            <h3>ANIM-06 · Flujo de despliegue</h3>
+                            <p class="guide-note">Nivel 3/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.deployment, .deployment__step, .deployment__active,
+                                    .deployment__connector, .deployment.is-running,
+                                    [data-action=&quot;run-pipeline&quot;],
+                                    [data-action=&quot;reset-pipeline&quot;]</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Porcentajes de keyframes, retrasos,
+                                sincronización y persistencia.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Construcción → Pruebas →
+                                Despliegue → En línea, con verificación textual y repetición desde
+                                Reiniciar simulación.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Cómo mantendrías las fases completadas
+                                sin usar temporizadores JavaScript?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-07">
+                            <h3>ANIM-07 · Flujo de datos SVG</h3>
+                            <p class="guide-note">Nivel 3/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.architecture, .architecture__flow,
+                                    .architecture__pause-input</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Patrones de trazo SVG, desplazamiento
+                                del patrón y animation-play-state.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Las rutas se leen siempre,
+                                la pausa y reanudación conservan el punto del recorrido y no
+                                aparecen destellos.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Por qué podría repintarse el trazo y
+                                cómo lo comprobarías?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-08">
+                            <h3>ANIM-08 · Utilización de recursos</h3>
+                            <p class="guide-note">Nivel 4/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.resource-meter, .resource-meter__ring, .resource-meter__value,
+                                    .resource-meter__option, --resource-load</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> Registro de propiedades personalizadas,
+                                sintaxis, valor inicial, herencia e interpolación.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Radio, cifra y arco
+                                coinciden al finalizar en los tres perfiles. Sin registro, los
+                                valores siguen accesibles.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Por qué una propiedad sin registrar no
+                                se interpola como una registrada?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-09">
+                            <h3>ANIM-09 · Ventana de detalles técnicos</h3>
+                            <p class="guide-note">Nivel 4/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code
+                                    >.technical-popover, .technical-popover__trigger,
+                                    .technical-popover__close</code
+                                >
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> @starting-style, cambios discretos y
+                                propiedades display y overlay.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Escape y Cerrar funcionan
+                                con foco lógico, el panel cabe en móvil y el texto alternativo queda
+                                accesible.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Por qué una transición ordinaria puede
+                                no ejecutarse al pasar desde display: none?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+
+                        <article id="anim-10">
+                            <h3>ANIM-10 · Cambio entre documentos</h3>
+                            <p class="guide-note">Nivel 4/5 · Implementado</p>
+                            <p>
+                                <strong>Selectores</strong>
+                                <code>.site-header, main y enlaces entre documentos</code>
+                            </p>
+                            <p>
+                                <strong>Investiga.</strong> @view-transition y pseudoelementos de
+                                las vistas saliente y entrante.
+                            </p>
+                            <p>
+                                <strong>Criterio de aceptación.</strong> Links, teclado e historial
+                                funcionan en navegadores con y sin soporte.
+                            </p>
+                            <p>
+                                <strong>Reflexión.</strong> ¿Por qué ambos documentos deben optar
+                                por la transición?
+                            </p>
+                            <p class="guide-note">
+                                Cuaderno <a href="./css/animaciones.css">animaciones.css</a>
+                            </p>
+                        </article>
+                    </section>
+                    <!-- Las decisiones acompañan los valores del inventario y explican
+                         los compromisos de lectura, renderizado y accesibilidad. -->
+                    <section id="decisiones">
+                        <h2>Decisiones de diseño previstas</h2>
+                        <p>
+                            Las decisiones explican cómo mantiene RELAY visibles los controles y los resultados
+                            mientras cambia su presentación.
+                        </p>
+                        <h3>Respuesta y duración</h3>
+                        <p>
+                            Una pulsación de 100 ms o un cambio al pasar el puntero de 160 ms dejan
+                            percibir la confirmación mientras la acción sigue disponible. Los 600 ms
+                            se reservan para la entrada de la portada y la comparación de perfiles.
+                        </p>
+                        <h3>Curvas y velocidad</h3>
+                        <p>
+                            La curva estándar acompaña cambios de estado en ambos sentidos. La curva
+                            de entrada desacelera al llegar a la posición final, y la de salida
+                            acelera al apartarse del foco. La curva lineal mantiene regularidad en
+                            el flujo de datos.
+                        </p>
+                        <h3>Coste de renderizado</h3>
+                        <p>
+                            Transformar o variar la opacidad permite conservar el espacio de los
+                            elementos y puede facilitar la composición. El color, el trazo SVG y el
+                            gradiente cónico pueden necesitar repintado. Se medirá su coste en el
+                            navegador y se evitará reservar capas o animar tamaños y filtros sin
+                            motivo.
+                        </p>
+                        <h3>Movimiento reducido</h3>
+                        <p>
+                            La preferencia del sistema debe mostrar inmediatamente los estados
+                            completos. Quitar desplazamientos, bucle, escalonados y fundido entre
+                            documentos evita que queden retrasos o contenido oculto. Se comprobarán
+                            también tema, simulaciones y detalles técnicos.
+                        </p>
+                        <h3>Pausa del bucle</h3>
+                        <p>
+                            El SVG es el único bucle automático. El criterio WCAG 2.2.2 pide un
+                            mecanismo para detener movimiento automático prolongado que aparece
+                            junto al contenido. El checkbox se maneja con teclado y conserva su
+                            estado al mover el foco. La topología permanece visible bajo los trazos.
+                        </p>
+                        <h3>Foco y canales de información</h3>
+                        <p>
+                            El foco debe verse en el instante en que llega. Los resultados incluyen
+                            texto y, en el flujo de despliegue, iconos de verificación. Una entrada
+                            debe conservar visible cualquier enlace que reciba el foco. Los
+                            controles principales tienen un objetivo de 44 px y se comprobarán con
+                            teclado y tacto.
+                        </p>
+                        <h3>Mejora progresiva</h3>
+                        <p>
+                            Los enlaces, el registro y las fases de ejemplo se pueden consultar sin
+                            JavaScript. Cuando el navegador carece de la API de ventanas emergentes,
+                            se pueden leer los detalles técnicos en línea. La cifra del perfil se
+                            conserva en las etiquetas de los radios aunque falle el medidor visual.
+                        </p>
+                        <h3>Estabilidad y tamaños</h3>
+                        <p>
+                            El registro de terminal y las fases ya tienen espacio en el documento.
+                            El panel conserva su espacio al cambiar el estado de cada fase. El orden de lectura de la terminal empieza por el contexto y
+                            continúa por el registro y sus controles.
+                        </p>
+                    </section>
+                    <!-- Las referencias técnicas se agrupan antes de los créditos de los
+                         recursos locales. Las licencias se pueden abrir dentro del proyecto. -->
+                    <section id="fuentes">
+                        <h2>Referencias</h2>
+                        <ul>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property"
+                                    >MDN · CSS @property</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using"
+                                    >MDN · Uso de Popover API</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transition-behavior"
+                                    >MDN · transition-behavior</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition"
+                                    >MDN · CSS @view-transition</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using"
+                                    >MDN · Uso de View Transition API</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@starting-style"
+                                    >MDN · CSS @starting-style</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver"
+                                    >MDN · IntersectionObserver</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+                                    >MDN · prefers-reduced-motion</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+                                    >W3C WAI · Pausar, detener, ocultar (2.2.2)</a
+                                >
+                            </li>
+                            <li><a href="https://www.w3.org/TR/WCAG22/">W3C · WCAG 2.2</a></li>
+                            <li>
+                                <a href="https://web.dev/articles/animations-guide"
+                                    >web.dev · Rendimiento de las animaciones CSS</a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://validator.w3.org/nu/">W3C · Validador HTML Nu</a>
+                            </li>
+                            <li>
+                                <a href="https://docs.github.com/en/pages"
+                                    >GitHub · Documentación de Pages</a
+                                >
+                            </li>
+                        </ul>
+                        <h3>Recursos incorporados</h3>
+
+                        <ul>
+                            <li>
+                                <a
+                                    href="https://www.npmjs.com/package/@fontsource-variable/space-grotesk/v/5.2.10"
+                                    >Space Grotesk variable</a
+                                >
+                                · Fontsource 5.2.10 ·
+                                <a href="./licenses/space-grotesk.txt">OFL 1.1</a>.
+                            </li>
+                            <li>
+                                <a
+                                    href="https://www.npmjs.com/package/@fontsource/ibm-plex-mono/v/5.2.7"
+                                    >IBM Plex Mono</a
+                                >
+                                · Fontsource 5.2.7 ·
+                                <a href="./licenses/ibm-plex-mono.txt">OFL 1.1</a>.
+                            </li>
+                            <li>
+                                <a href="https://github.com/lucide-icons/lucide/tree/0.468.0"
+                                    >Lucide</a
+                                >
+                                · 0.468.0 · <a href="./licenses/lucide.txt">ISC y MIT</a>.
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <!-- El pie conserva la misma navegación que la cabecera. La nota
+             identifica RELAY como proyecto conceptual y ayuda a interpretar las demos. -->
+        <footer class="site-footer dark-surface">
+            <div class="l-container site-footer__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-light.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El pie ofrece las mismas rutas relativas que la cabecera. -->
+                <nav class="site-nav" aria-label="Pie de página">
+                    <a class="site-nav__link" href="./index.html">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html" aria-current="page"
+                        >Movimiento</a
+                    >
+                    <a class="site-nav__link" href="./uso-ia.html">Uso de la IA</a>
+                    <a class="site-nav__link" href="../../index.html#proyectos">Volver al portfolio</a>
+                </nav>
+                <small>© 2026 RELAY / Proyecto conceptual</small>
+            </div>
+        </footer>
+    </body>
+</html>

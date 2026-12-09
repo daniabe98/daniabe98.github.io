@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+    <!-- El viewport usa el ancho del dispositivo. Las hojas se cargan en orden:
+         primero la base visual y después las reglas de movimiento. -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>RELAY. — Infraestructura cloud para equipos de ingeniería</title>
+        <link rel="icon" href="./img/brand/favicon.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="./css/estilos.css">
+        <link rel="stylesheet" href="./css/animaciones.css">
+        <script defer src="./js/main.js"></script>
+    </head>
+    <body>
+        <!-- Este es el primer enlace que alcanza Tab. Al usarlo se mueve el foco
+             al comienzo de main y se evita repetir la navegación. -->
+        <a class="skip-link" href="#contenido">Saltar al contenido</a>
+        <!-- Navegación entre documentos mediante enlaces relativos. -->
+        <header class="site-header">
+            <div class="l-container site-header__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-dark.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El indicador identifica la página actual desde el primer renderizado. -->
+                <nav class="site-nav" aria-label="Principal">
+                    <a class="site-nav__link" href="./index.html" aria-current="page"
+                        >Inicio</a
+                    >
+                    <a class="site-nav__link" href="./platform.html">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html">Movimiento</a>
+                    <a class="site-nav__link" href="./uso-ia.html">Uso de la IA</a>
+                </nav>
+                <!-- El checkbox nativo conserva estado y foco sin JavaScript. -->
+                <label class="theme-toggle">
+                    <input class="theme-toggle__input" type="checkbox">
+                    <span class="theme-toggle__track" aria-hidden="true"
+                        ><span class="theme-toggle__thumb"></span
+                    ></span>
+                    <span class="u-visually-hidden">Tema oscuro</span>
+                </label>
+                <!-- La flecha anticipa que se abre otra sección. -->
+                <a class="button button--primary" href="./platform.html#deployment"
+                    >Explorar plataforma
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+            </div>
+        </header>
+        <main id="contenido" tabindex="-1">
+            <!-- La portada coloca texto y diagrama en el orden de lectura.
+                 Solo el texto se escalona y al llegar al primer botón con Tab se muestra la acción. -->
+            <section class="hero hero--landing l-container l-grid">
+                <div class="hero__copy">
+                    <!-- Los retrasos CSS siguen este orden de lectura. El gráfico queda fuera de la cascada. -->
+                    <p class="hero__eyebrow technical">01 / Infraestructura cloud</p>
+                    <h1 class="hero__title">
+                        Despliega antes.<br>
+                        Escala mejor.
+                    </h1>
+                    <p class="hero__description lead">
+                        Despliega, supervisa y escala tus aplicaciones desde una sola plataforma de
+                        infraestructura. Menos carga operativa y más tiempo para desarrollar.
+                    </p>
+                    <!-- El CTA está disponible desde la carga. -->
+                    <div class="hero__actions">
+                        <a class="button button--primary" href="./platform.html"
+                            >Explorar plataforma
+                            <svg
+                                class="button__icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M7 7h10v10" />
+                                <path d="M7 17 17 7" /></svg></a
+                        ><span class="technical">Para equipos de ingeniería</span>
+                    </div>
+                </div>
+                <!-- El diagrama se lee por sí solo con sus conexiones y leyenda. -->
+
+                <!-- El diagrama distingue las conexiones por el tipo de línea.
+                     title y desc describen la topología aunque los trazos estén quietos. -->
+                <figure class="architecture dark-surface">
+                    <figcaption class="panel-bar technical">
+                        <span>Fig. 01 — Arquitectura del sistema</span
+                        ><span class="status-signal">Operativo / demo</span>
+                    </figcaption>
+                    <svg
+                        class="architecture__diagram"
+                        viewBox="0 0 340 350"
+                        role="img"
+                        aria-labelledby="architecture-title architecture-desc"
+                    >
+                        <title id="architecture-title">Topología de red de RELAY</title>
+                        <desc id="architecture-desc">
+                            Internet llega al proxy inverso, que distribuye tráfico a la interfaz y
+                            la API. La API se comunica con el trabajador. Ambos se conectan a la
+                            capa de datos por rutas privadas.
+                        </desc>
+                        <!-- defs almacena el patrón de cuadrícula y el símbolo de contenedor.
+                             Los nodos lo reutilizan con use para mantener el mismo dibujo. -->
+                        <defs>
+                            <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
+                                <path
+                                    d="M17 0H0V17"
+                                    fill="none"
+                                    stroke="#424242"
+                                    stroke-width=".55"
+                                />
+                            </pattern>
+                            <symbol id="node-icon" viewBox="0 0 20 20">
+                                <path
+                                    d="M3 5h14v10H3zM6 5v10m4-10v10m4-10v10"
+                                    fill="none"
+                                    stroke="currentColor"
+                                />
+                            </symbol>
+                        </defs>
+                        <rect width="340" height="350" fill="url(#grid)" />
+                        <g fill="none" stroke="#a3a3a3">
+                            <path d="M170 63V92M170 138V163H64V206M170 163V206" />
+                            <path
+                                d="M214 229H231M170 252V288H191V299M276 252V275H229V299"
+                                stroke-dasharray="4 4"
+                            />
+                        </g>
+                        <!-- Cada señal tiene su propio trayecto CSS sobre la ruta permanente. -->
+                        <g fill="none" stroke="#c4f82a" stroke-width="2">
+                            <path
+                                class="architecture__flow"
+                                d="M170 63V92"
+                                stroke-dasharray="8 21"
+                            />
+                            <path
+                                class="architecture__flow"
+                                d="M170 138V163H64V206M170 163V206"
+                                stroke-dasharray="14 40"
+                                stroke-dashoffset="-29"
+                            />
+                            <path
+                                class="architecture__flow"
+                                d="M214 229H231M170 252V288H191V299M276 252V275H229V299"
+                                stroke-dasharray="4 32"
+                                stroke-dashoffset="-10"
+                            />
+                        </g>
+                        <g fill="#242424" stroke="#737373">
+                            <rect x="98" y="25" width="144" height="38" />
+                            <rect x="70" y="92" width="200" height="46" />
+                            <rect x="21" y="206" width="86" height="46" />
+                            <rect x="126" y="206" width="88" height="46" />
+                            <rect x="231" y="206" width="89" height="46" />
+                            <rect x="128" y="299" width="128" height="35" />
+                        </g>
+                        <g color="#a3a3a3">
+                            <use href="#node-icon" x="112" y="35" width="18" height="18" />
+                            <use href="#node-icon" x="80" y="105" width="20" height="20" />
+                            <use href="#node-icon" x="56" y="209" width="16" height="16" />
+                            <use href="#node-icon" x="162" y="209" width="16" height="16" />
+                            <use href="#node-icon" x="268" y="209" width="16" height="16" />
+                            <use href="#node-icon" x="133" y="307" width="18" height="18" />
+                        </g>
+                        <g fill="#fafafa" font-size="12" text-anchor="middle">
+                            <text x="179" y="49">INTERNET</text>
+                            <text x="180" y="113">RELAY EDGE</text>
+                            <text x="180" y="128" fill="#a3a3a3">PROXY INVERSO</text>
+                            <text x="64" y="242">INTERFAZ</text>
+                            <text x="170" y="242">API</text>
+                            <text x="276" y="242">TRABAJADOR</text>
+                            <text x="204" y="321">CAPA DE DATOS</text>
+                        </g>
+                    </svg>
+                    <div class="architecture__meta technical">
+                        <span>Región / EU-WEST-01</span><span>Topología / 01</span>
+                    </div>
+                    <div class="architecture__key technical">
+                        <span>Tráfico entrante</span><span>Ruta interna</span>
+                    </div>
+                    <p class="u-visually-hidden">
+                        El proxy enruta a la interfaz y a la API. El trabajador se comunica con la
+                        API y la capa de datos mediante rutas privadas.
+                    </p>
+                    <!-- El control registra una preferencia independiente del tema. -->
+                    <label class="architecture__pause technical"
+                        ><input type="checkbox" class="architecture__pause-input"> Pausar el
+                        movimiento del diagrama</label
+                    >
+                    <p class="architecture__note">Las líneas grises indican las conexiones aunque se pause la señal.</p>
+                </figure>
+            </section>
+
+            <!-- Las tres capacidades son enlaces directos a la sección correspondiente. -->
+            <!-- Cada capacidad enlaza a su sección real en Plataforma.
+                 El span agrupa el número y el verbo, así el subrayado excluye la flecha. -->
+            <nav class="l-container capability-nav" aria-label="Capacidades">
+                <a class="text-link" href="./platform.html#deployment"
+                    ><span class="text-link__label"
+                        ><span class="technical">01 /</span> Despliega.</span
+                    >
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+                <a class="text-link" href="./platform.html#monitoring"
+                    ><span class="text-link__label"
+                        ><span class="technical">02 /</span> Supervisa.</span
+                    >
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+                <a class="text-link" href="./platform.html#scaling"
+                    ><span class="text-link__label"
+                        ><span class="technical">03 /</span> Escala.</span
+                    >
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+            </nav>
+
+            <!-- data-reveal permite al observador activar el bloque editorial completo. -->
+            <section class="l-container l-grid section-space split reveal" data-reveal>
+                <div>
+                    <p class="technical eyebrow">02 / La plataforma</p>
+                    <h2>
+                        Menos complejidad.<br>
+                        Más control.
+                    </h2>
+                    <p class="lead">
+                        Infraestructura que se adapta a cómo trabajan los equipos de ingeniería.
+                    </p>
+                </div>
+                <ol class="editorial-list">
+                    <li>
+                        <span class="technical" aria-hidden="true">01</span
+                        ><a class="text-link" href="./platform.html#deployment"
+                            >Despliegue continuo
+                            <svg
+                                class="button__icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" /></svg
+                        ></a>
+                    </li>
+                    <li>
+                        <span class="technical" aria-hidden="true">02</span
+                        ><a class="text-link" href="./platform.html#monitoring"
+                            >Monitorización de infraestructura
+                            <svg
+                                class="button__icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" /></svg
+                        ></a>
+                    </li>
+                    <li>
+                        <span class="technical" aria-hidden="true">03</span
+                        ><a class="text-link" href="./platform.html#scaling"
+                            >Escalado inteligente
+                            <svg
+                                class="button__icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" /></svg
+                        ></a>
+                    </li>
+                    <li>
+                        <span class="technical" aria-hidden="true">04</span
+                        ><a class="text-link" href="./platform.html#isolation"
+                            >Entornos aislados
+                            <svg
+                                class="button__icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" /></svg
+                        ></a>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Todo el contenido sigue disponible fuera del viewport y sin JavaScript. -->
+            <section class="dark-surface section-space reveal" data-reveal>
+                <div class="l-container l-grid split split--even">
+                    <div class="developer-copy">
+                        <p class="technical eyebrow">03 / Experiencia de desarrollo</p>
+                        <h2>Del código a la nube.</h2>
+                        <p class="lead">
+                            Sigue un despliegue simulado desde el primer comando hasta que arranca
+                            la aplicación.
+                        </p>
+                        <a class="text-link inline-link" href="./platform.html#deployment"
+                            >Explorar el flujo de despliegue
+                            <svg
+                                class="button__icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M7 7h10v10" />
+                                <path d="M7 17 17 7" /></svg
+                        ></a>
+                    </div>
+                    <!-- Todas las líneas son HTML y ocupan su espacio desde el inicio. -->
+                    <div class="terminal-demo">
+                        <div class="panel-bar technical">
+                            <span>relay — bash</span><span>Simulación de despliegue</span>
+                        </div>
+                        <!-- El comando y sus salidas se conservan en HTML. Los saltos
+                             animados pertenecen a los span y el texto se puede seleccionar. -->
+                        <pre class="terminal-demo__log"><code>
+                            <span class="terminal-demo__line">$ relay deploy --env production</span>
+                            <span class="terminal-demo__line">→ Construyendo el contenedor</span>
+                            <span class="terminal-demo__line">→ Ejecutando comprobaciones de estado</span>
+                            <span class="terminal-demo__line">→ Aprovisionando recursos</span>
+                            <span class="terminal-demo__line">→ Iniciando la aplicación</span>
+                            <span class="terminal-demo__line terminal-demo__result">✓ Despliegue correcto</span>
+                        </code></pre>
+                        <div class="demo-status technical" role="status">
+                            <span class="demo-example">Registro de ejemplo</span>
+                            <span class="demo-ready">Demostración pendiente</span>
+                            <span class="demo-complete">Demostración completada</span>
+                        </div>
+                        <!-- Las acciones conservan feedback y foco en la base. -->
+                        <div class="demo-controls">
+                            <button
+                                type="button"
+                                class="button button--primary"
+                                data-action="run-terminal"
+                            >
+                                Ejecutar demostración
+                            </button>
+                            <button
+                                type="button"
+                                class="button button--secondary"
+                                data-action="reset-terminal"
+                            >
+                                Reiniciar demostración
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- El CTA repite el destino de portada después de explicar las capacidades. -->
+            <section class="section-space l-container final-cta reveal" data-reveal>
+                <p class="technical eyebrow">04 / Primeros pasos</p>
+                <h2>¿Listo para desplegar?</h2>
+                <p class="lead">Descubre cómo RELAY reúne todo el flujo de despliegue.</p>
+                <!-- Reutiliza la misma respuesta visual que los CTA anteriores. -->
+                <a class="button button--primary" href="./platform.html"
+                    >Explorar plataforma
+                    <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" /></svg
+                ></a>
+                <p><a class="inline-link" href="./uso-ia.html">Cómo se construyó RELAY</a></p>
+            </section>
+        </main>
+        <!-- El pie conserva la misma navegación que la cabecera. La nota
+             identifica RELAY como proyecto conceptual y ayuda a interpretar las demos. -->
+        <footer class="site-footer dark-surface">
+            <div class="l-container site-footer__inner">
+                <a class="brand" href="./index.html"
+                    ><img src="./img/brand/logo-light.svg" width="31" height="25" alt="">RELAY.</a
+                >
+                <!-- El pie ofrece las mismas rutas relativas que la cabecera. -->
+                <nav class="site-nav" aria-label="Pie de página">
+                    <a class="site-nav__link" href="./index.html" aria-current="page">Inicio</a>
+                    <a class="site-nav__link" href="./platform.html">Plataforma</a>
+                    <a class="site-nav__link" href="./movimiento.html">Movimiento</a>
+                    <a class="site-nav__link" href="./uso-ia.html">Uso de la IA</a>
+                    <a class="site-nav__link" href="../../index.html#proyectos">Volver al portfolio</a>
+                </nav>
+                <small>© 2026 RELAY / Proyecto conceptual</small>
+            </div>
+        </footer>
+    </body>
+</html>
